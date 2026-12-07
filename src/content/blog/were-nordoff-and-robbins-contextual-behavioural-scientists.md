@@ -15,7 +15,7 @@ At first glance, the mechanistic rigour of CBS and the intuitive, aesthetic art 
 
 ### The Verbal Illusion
 
-The biggest semantic hurdle between these fields is the word verbal, which is central to the upcoming article. Music therapy often defines itself by what it is not, specifically a non-verbal medium that bypasses language. In CBS, however, verbal behaviour is not defined by vocal speech, but by the presence of derived relational responding. Because music uses symbols, where a specific interval or rhythm acquires emotional meaning due to a relational network rather than just its acoustic properties, it fits the exact functional definition of verbal behaviour. By this definition, Nordoff and Robbins were not working outside of verbal behaviour; they were simply working non-linguistically.
+The biggest semantic hurdle between these fields is the word verbal, which is central to the upcoming article. Music therapy often defines itself by what it is not, specifically a medium that sits outside spoken language. In CBS, however, verbal behaviour is not defined by vocal speech, but by the presence of derived relational responding. Because music uses symbols, where a specific interval or rhythm acquires emotional meaning due to a relational network rather than just its acoustic properties, it fits the exact functional definition of verbal behaviour. By this definition, Nordoff and Robbins were not working outside of verbal behaviour; they were simply working non-linguistically.
 
 ### The Musical Self as a Frame of Coordination
 

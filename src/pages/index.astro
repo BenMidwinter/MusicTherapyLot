@@ -14,7 +14,7 @@ const introMailto =
 const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
 const canonical = new URL('/', `${siteUrl}/`).href;
 const description =
-  'Warm, HCPC-registered music therapy in Walthamstow, East London and online across the UK. Creative, non-linguistic support for children, young people, parents, carers, and adults, with no musical experience needed.';
+  'Warm, HCPC-registered music therapy at your home in and around Walthamstow, E17, or East London, and online across the UK. Creative, non-linguistic support for children, young people, parents, carers, and adults, with no musical experience needed.';
 
 const practiceLd = {
   '@context': 'https://schema.org',
@@ -57,7 +57,7 @@ const serviceLd = {
   availableChannel: [
     {
       '@type': 'ServiceChannel',
-      name: 'In person in Walthamstow',
+      name: 'In person at your home in and around Walthamstow, E17, or East London',
       serviceUrl: `${siteUrl}/therapy/`,
       availableLanguage: 'en-GB',
     },
@@ -85,7 +85,7 @@ const serviceLd = {
       <h2 class="section__title reveal" id="welcome-title">Warm, Creative Music Therapy in Walthamstow and Online</h2>
       <div class="prose reveal">
         <p>
-          Hi, I’m Ben Richardson. I’m an HCPC-registered Music Therapist offering down-to-earth, supportive sessions in Walthamstow (East London) and online across the UK.
+          Hi, I’m Ben Richardson. I’m an HCPC-registered Music Therapist offering down-to-earth, supportive sessions at your home in and around Walthamstow, E17, or East London, and online across the UK.
         </p>
         <p>
           Whether you are looking for help for a child or young person who finds school or talking therapies overwhelming, supporting a family member through a tough season, or navigating fatigue and stress yourself, music therapy offers a flexible, human space where you don’t have to put everything into words.

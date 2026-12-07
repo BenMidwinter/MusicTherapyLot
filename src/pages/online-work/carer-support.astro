@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
 const email = 'hello@thatmusictherapylot.uk';
 const mailto = `mailto:${email}`;
+const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
 
 const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
@@ -172,8 +173,11 @@ const breadcrumbLd = {
         </p>
       </div>
       <div class="hero__actions reveal">
-        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
       </div>
+      <p class="signpost reveal">
+        Or email <a href={mailto}>{email}</a>
+      </p>
     </header>
 
     <div class="section section--tight" style="padding-top: 0;">
@@ -266,10 +270,10 @@ const breadcrumbLd = {
       <div class="consult-cta reveal">
         <h2 id="cta-title">Carve out a space for yourself</h2>
         <p>
-          If you’d like a regular or flexible space of your own, email
+          If you’d like a regular or flexible space of your own, book a free 15-minute intro call, or email
           {' '}<a href={mailto}>{email}</a>.
         </p>
-        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
       </div>
     </section>
   </main>

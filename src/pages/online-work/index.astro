@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 
 const email = 'hello@thatmusictherapylot.uk';
 const mailto = `mailto:${email}`;
+const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
 
 const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
@@ -18,12 +19,12 @@ const insights = [
   {
     number: '01',
     title: 'Not an “instead of”. An “as well as.”',
-    text: 'Online therapy is not a second-best substitute for an in-person clinic. For many people, it is a distinct, legitimate therapeutic space with its own strengths, and for some, it is the bridge that makes in-person support possible later on.',
+    text: 'Online therapy is not a second-best substitute for meeting in person. For many people, it is a distinct, legitimate therapeutic space with its own strengths, and for some, it is the bridge that makes in-person support possible later on.',
   },
   {
     number: '02',
     title: 'It meets you inside your real life',
-    text: 'Online work sits within the primary context of your day-to-day world. Working from your own home allows genuine contact with the present moment, helping insights and coping strategies land where you actually live rather than staying trapped in a clinic room.',
+    text: 'Online work sits within the primary context of your day-to-day world. Working from your own home allows genuine contact with the present moment, helping insights and coping strategies land where you actually live rather than staying behind in the session.',
   },
   {
     number: '03',
@@ -216,8 +217,11 @@ const faqLd = {
         {' '}<a href="#get-in-touch">Get in touch below</a> to check availability.
       </p>
       <div class="hero__actions reveal">
-        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
       </div>
+      <p class="signpost reveal">
+        Or email <a href={mailto}>{email}</a>
+      </p>
       <p class="signpost reveal">
         <a href="/online-work/ebsa-music-therapy">Looking for school-avoidance support? Explore EBSA &amp; Online Music Therapy →</a>
       </p>
@@ -358,9 +362,12 @@ const faqLd = {
       <div class="consult-cta reveal">
         <h2 id="cta-title">Ready to Have a Chat?</h2>
         <p>
-          If you’d like to ask questions, check availability, or explore whether online music therapy feels like a good fit for you, your child, or your school, send an email. No referral form is required.
+          If you’d like to ask questions, check availability, or explore whether online music therapy feels like a good fit for you, your child, or your school, book a free 15-minute intro call. No referral form is required.
         </p>
-        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
+        <p class="signpost">
+          Or email <a href={mailto}>{email}</a>
+        </p>
       </div>
     </section>
   </main>

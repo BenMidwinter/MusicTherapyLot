@@ -10,7 +10,7 @@ const introMailto =
 const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
 const description =
-  'Find out what happens in music therapy sessions with HCPC-registered therapist Ben Richardson. In-person sessions in Walthamstow, E17 and online across the UK for children, young people, carers, and adults.';
+  'Find out what happens in music therapy sessions with HCPC-registered therapist Ben Richardson. In-person sessions at your home in and around Walthamstow, E17, or East London, and online across the UK for children, young people, carers, and adults.';
 
 const sessions = [
   {
@@ -57,7 +57,7 @@ const people = [
 const practicalities = [
   {
     title: 'Where we meet',
-    text: 'In person in Walthamstow, East London (E17), or online anywhere in the UK.',
+    text: 'In person at your home in and around Walthamstow, E17, or East London, or online anywhere in the UK.',
   },
   {
     title: 'Session length',
@@ -114,7 +114,7 @@ const serviceLd = {
   availableChannel: [
     {
       '@type': 'ServiceChannel',
-      name: 'In person in Walthamstow, E17',
+      name: 'In person at your home in and around Walthamstow, E17, or East London',
       availableLanguage: 'en-GB',
     },
     {
@@ -142,7 +142,7 @@ const serviceLd = {
       </h1>
       <div class="prose page-hero__body reveal">
         <p>
-          Hi, I’m Ben Richardson. I offer warm, collaborative music therapy in Walthamstow, East London (E17) and online across the UK.
+          Hi, I’m Ben Richardson. I offer warm, collaborative music therapy at your home in and around Walthamstow, E17, or East London, and online across the UK.
         </p>
         <p>
           Many people hesitate to try music therapy because they worry they aren’t “musical”. In truth, you don’t need to play an instrument, read a note, or sing a single word. Music here isn’t about performance. It is a flexible, everyday language for expressing feelings, steadying an overwhelmed nervous system, and building trust when talking feels too hard or too tiring.
@@ -169,10 +169,10 @@ const serviceLd = {
     </div>
 
     <section class="section" aria-labelledby="sessions-title">
-      <p class="section__eyebrow reveal">In the room, or on the call</p>
+      <p class="section__eyebrow reveal">At home, or on the call</p>
       <h2 class="section__title reveal" id="sessions-title">What Music Therapy Sessions Actually Look Like</h2>
       <p class="section__lede reveal">
-        Every 50-minute session is shaped around what feels comfortable and useful for you on the day. Depending on whether we meet in person in Walthamstow or online, we might explore:
+        Every 50-minute session is shaped around what feels comfortable and useful for you on the day. Depending on whether we meet at your home in and around Walthamstow, E17, or East London, or online, we might explore:
       </p>
       <div class="tier-list">
         {
@@ -255,7 +255,7 @@ const serviceLd = {
       <div class="consult-cta reveal">
         <h2 id="cta-title">Ready to Take the First Step?</h2>
         <p>
-          If you’d like to ask a question, check current availability in Walthamstow or online, or arrange a free 15-minute intro call, send me a message. I’d be glad to hear from you.
+          If you’d like to ask a question, check current availability for home visits in and around Walthamstow, E17, or East London, or online, or arrange a free 15-minute intro call, send me a message. I’d be glad to hear from you.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
