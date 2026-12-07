@@ -7,13 +7,14 @@ import Pillars from '../components/Pillars.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 
+const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
 const introMailto =
   'mailto:hello@thatmusictherapylot.uk?subject=Free%2015-minute%20intro%20call';
 
 const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
 const canonical = new URL('/', `${siteUrl}/`).href;
 const description =
-  'Warm, HCPC-registered music therapy in Walthamstow, East London and online across the UK. Creative, non-verbal support for children, young people, parents, carers, and adults, with no musical experience needed.';
+  'Warm, HCPC-registered music therapy in Walthamstow, East London and online across the UK. Creative, non-linguistic support for children, young people, parents, carers, and adults, with no musical experience needed.';
 
 const practiceLd = {
   '@context': 'https://schema.org',
@@ -80,6 +81,26 @@ const serviceLd = {
   <Header />
   <main id="main" class="service-page">
     <Hero />
+    <section class="section section--tight" aria-labelledby="welcome-title">
+      <h2 class="section__title reveal" id="welcome-title">Warm, Creative Music Therapy in Walthamstow and Online</h2>
+      <div class="prose reveal">
+        <p>
+          Hi, I’m Ben Richardson. I’m an HCPC-registered Music Therapist offering down-to-earth, supportive sessions in Walthamstow (East London) and online across the UK.
+        </p>
+        <p>
+          Whether you are looking for help for a child or young person who finds school or talking therapies overwhelming, supporting a family member through a tough season, or navigating fatigue and stress yourself, music therapy offers a flexible, human space where you don’t have to put everything into words.
+        </p>
+        <p>
+          You never need an instrument, musical training, or a formal diagnosis to work with me. Just bring yourself as you are.
+        </p>
+      </div>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
+      </div>
+      <p class="signpost reveal">
+        Prefer to write? Email <a href={introMailto}>hello@thatmusictherapylot.uk</a>
+      </p>
+    </section>
     <Pathways />
     <Pillars />
     <section class="section section--tight" aria-labelledby="invite-title">
@@ -89,7 +110,7 @@ const serviceLd = {
           Choosing a therapist, especially for your child, is a big decision. If you’re unsure whether music therapy is the right fit, book a free 15-minute intro call or drop me an email with whatever questions are on your mind.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#contact">Book a free 15-minute intro call</a>
+          <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
         </div>
         <p class="signpost">
           Email <a href={introMailto}>hello@thatmusictherapylot.uk</a>

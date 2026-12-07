@@ -404,50 +404,6 @@ a:hover {
   color: rgba(245, 255, 249, 0.92);
 }
 
-.hero__kicker {
-  margin: 0 0 0.85rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(245, 255, 249, 0.82);
-}
-
-.hero__title {
-  margin: 0 0 var(--space-md);
-  max-width: 16ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 450;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: var(--color-mint);
-  text-shadow: 0 1px 24px rgba(26, 61, 59, 0.35);
-}
-
-.hero__copy {
-  margin: 0 0 var(--space-lg);
-  max-width: 40rem;
-  color: rgba(245, 255, 249, 0.92);
-  font-size: 1.05rem;
-}
-
-.hero__copy p {
-  margin: 0 0 0.85rem;
-}
-
-.hero__copy p:last-child {
-  margin-bottom: 0;
-}
-
-.hero--photo .signpost a {
-  color: var(--color-mint);
-  border-bottom-color: rgba(245, 255, 249, 0.5);
-}
-
-.hero--photo .signpost a:hover {
-  color: #fff;
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
