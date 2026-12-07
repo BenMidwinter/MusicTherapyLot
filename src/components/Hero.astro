@@ -1,7 +1,9 @@
 ---
+const introMailto =
+  'mailto:hello@thatmusictherapylot.uk?subject=Free%2015-minute%20intro%20call';
 ---
 
-<section class="hero hero--photo" id="top" aria-labelledby="hero-brand">
+<section class="hero hero--photo" id="top" aria-labelledby="hero-title">
   <img
     class="hero__media"
     src="/images/web/PianoInRoom.jpg"
@@ -12,14 +14,24 @@
   />
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__content">
-    <h1 class="hero__brand" id="hero-brand">That Music Therapy Lot</h1>
-    <p class="hero__line">
-      Process-Based Music Therapy and SEND consultation in Walthamstow, London,
-      E17 — where words fail, music speaks.
-    </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="/therapy">Therapy for you</a>
-      <a class="btn btn--ghost btn--on-photo" href="/consulting">Consulting</a>
+    <p class="hero__kicker">That Music Therapy Lot</p>
+    <h1 class="hero__title" id="hero-title">Warm, Creative Music Therapy in Walthamstow and Online</h1>
+    <div class="hero__copy">
+      <p>
+        Hi, I’m Ben Richardson. I’m an HCPC-registered Music Therapist offering down-to-earth, supportive sessions in Walthamstow (East London) and online across the UK.
+      </p>
+      <p>
+        Whether you are looking for help for a child or young person who finds school or talking therapies overwhelming, supporting a family member through a tough season, or navigating fatigue and stress yourself, music therapy offers a flexible, human space where you don’t have to put everything into words.
+      </p>
+      <p>
+        You never need an instrument, musical training, or a formal diagnosis to work with me. Just bring yourself as you are.
+      </p>
     </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contact">Book a free 15-minute intro call</a>
+    </div>
+    <p class="signpost">
+      Prefer to write? Email <a href={introMailto}>hello@thatmusictherapylot.uk</a>
+    </p>
   </div>
 </section>

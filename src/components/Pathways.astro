@@ -1,34 +1,37 @@
 ---
+const steps = [
+  {
+    number: '01',
+    title: 'Have a free 15-minute chat (or send an email)',
+    text: 'Tell me a little about what’s going on for you or your child. There’s no assessment and no pressure to commit. It is just an informal space to ask questions and get a feel for how I work.',
+  },
+  {
+    number: '02',
+    title: 'Shape sessions around your life',
+    text: 'We’ll decide whether in-person sessions in Walthamstow or online sessions from home suit best, and keep things adaptable, including camera-off options or low-demand creative work.',
+  },
+  {
+    number: '03',
+    title: 'Go at your own pace',
+    text: 'Sessions last up to 50 minutes and follow your lead, whether that means making music together, building playlists, songwriting, or simply having a steady space without judgement.',
+  },
+];
 ---
 
-<section class="section section--tight" id="paths" aria-labelledby="paths-title">
-  <p class="section__eyebrow reveal">Start here</p>
-  <h2 class="section__title reveal" id="paths-title">Two clear ways in.</h2>
-  <p class="section__lede reveal">
-    Whether you are looking for music therapy yourself, or support for a service
-    navigating change in SEND and clinical practice — choose the path that fits.
-  </p>
+<section class="section section--tight" id="how-it-works" aria-labelledby="how-title">
+  <p class="section__eyebrow reveal">How starting works</p>
+  <h2 class="section__title reveal" id="how-title">Not Sure Where to Start? Here’s How It Works</h2>
 
-  <div class="pathways">
-    <a class="pathway reveal" href="/therapy">
-      <p class="pathway__label">For individuals</p>
-      <h3 class="pathway__title">Process-based music therapy</h3>
-      <p class="pathway__text">
-        A creative, HCPC-regulated space to process trauma and stuckness when
-        talking alone isn’t enough.
-      </p>
-      <p class="pathway__cta">Explore therapy →</p>
-    </a>
-
-    <a class="pathway reveal" href="/consulting">
-      <p class="pathway__label">For schools &amp; services</p>
-      <h3 class="pathway__title">Institutional &amp; workplace consultation</h3>
-      <p class="pathway__text">
-        Integrated clinical partnership for MATs, alternative provision, and
-        care settings — beyond the sessional model.
-      </p>
-      <p class="pathway__cta">Explore consulting →</p>
-    </a>
+  <div class="pillars">
+    {
+      steps.map((step) => (
+        <article class="pillar reveal">
+          <p class="soft-card__index">{step.number}</p>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </article>
+      ))
+    }
   </div>
 </section>
 

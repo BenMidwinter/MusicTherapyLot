@@ -22,5 +22,6 @@ export default defineConfig({
     '/futurefocussed': '/',
     '/simt': '/',
     '/new-page-3': '/',
+    '/process-based-music-therapy': '/theoretical-stance',
   },
 });

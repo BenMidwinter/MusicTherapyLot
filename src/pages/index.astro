@@ -6,14 +6,96 @@ import Pathways from '../components/Pathways.astro';
 import Pillars from '../components/Pillars.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+
+const introMailto =
+  'mailto:hello@thatmusictherapylot.uk?subject=Free%2015-minute%20intro%20call';
+
+const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
+const canonical = new URL('/', `${siteUrl}/`).href;
+const description =
+  'Warm, HCPC-registered music therapy in Walthamstow, East London and online across the UK. Creative, non-verbal support for children, young people, parents, carers, and adults, with no musical experience needed.';
+
+const practiceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': `${siteUrl}/#practice`,
+  name: 'That Music Therapy Lot',
+  url: canonical,
+  description,
+  email: 'hello@thatmusictherapylot.uk',
+  image: new URL('/og-image.jpg', `${siteUrl}/`).href,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Walthamstow',
+    addressRegion: 'London',
+    postalCode: 'E17',
+    addressCountry: 'GB',
+  },
+  areaServed: [
+    { '@type': 'Place', name: 'Walthamstow, East London, E17' },
+    { '@type': 'Country', name: 'United Kingdom' },
+  ],
+  founder: { '@id': `${siteUrl}/#ben` },
+  employee: { '@id': `${siteUrl}/#ben` },
+  inLanguage: 'en-GB',
+};
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonical}#service`,
+  name: 'Music Therapy',
+  serviceType: 'Music therapy',
+  description,
+  url: canonical,
+  provider: { '@id': `${siteUrl}/#ben` },
+  areaServed: [
+    { '@type': 'Place', name: 'Walthamstow, East London, E17' },
+    { '@type': 'Country', name: 'United Kingdom' },
+  ],
+  availableChannel: [
+    {
+      '@type': 'ServiceChannel',
+      name: 'In person in Walthamstow',
+      serviceUrl: `${siteUrl}/therapy/`,
+      availableLanguage: 'en-GB',
+    },
+    {
+      '@type': 'ServiceChannel',
+      name: 'Online across the UK',
+      serviceUrl: `${siteUrl}/online-work/`,
+      availableLanguage: 'en-GB',
+    },
+  ],
+  inLanguage: 'en-GB',
+};
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="Music Therapy in Walthamstow & Online UK | Ben Richardson | That Music Therapy Lot"
+  description={description}
+  keywords="music therapy Walthamstow, music therapy East London, online music therapy UK, HCPC music therapist, Ben Richardson, music therapy for children, music therapy for parents and carers"
+  extraJsonLd={[practiceLd, serviceLd]}
+>
   <Header />
-  <main id="main">
+  <main id="main" class="service-page">
     <Hero />
     <Pathways />
     <Pillars />
+    <section class="section section--tight" aria-labelledby="invite-title">
+      <div class="consult-cta reveal">
+        <h2 id="invite-title">Want to Talk Things Through First?</h2>
+        <p>
+          Choosing a therapist, especially for your child, is a big decision. If you’re unsure whether music therapy is the right fit, book a free 15-minute intro call or drop me an email with whatever questions are on your mind.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Book a free 15-minute intro call</a>
+        </div>
+        <p class="signpost">
+          Email <a href={introMailto}>hello@thatmusictherapylot.uk</a>
+        </p>
+      </div>
+    </section>
     <Contact />
   </main>
   <Footer />

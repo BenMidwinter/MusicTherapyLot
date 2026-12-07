@@ -6,8 +6,7 @@ const formAction = 'https://formsubmit.co/hello@thatmusictherapylot.uk';
   <p class="section__eyebrow reveal">Contact</p>
   <h2 class="section__title reveal" id="contact-title">Let’s talk.</h2>
   <p class="section__lede reveal">
-    Whether you are reaching out about therapy, consulting, supervision, or SECAT® — a few
-    short lines are enough to start. There’s no pressure to have it all figured out.
+    Reaching out carries no obligation. You do not need a referral or a diagnosis. An informal 15-minute phone or video chat is simply a chance to ask questions and see if it feels like a good fit. A few short lines are enough to start.
   </p>
 
   <div class="contact-layout">
@@ -19,9 +18,8 @@ const formAction = 'https://formsubmit.co/hello@thatmusictherapylot.uk';
       <p>Location: Walthamstow, Waltham Forest, London, E17</p>
       <p>We usually reply within two to three working days.</p>
       <p>
-        Looking for integrative talking therapy?
-        {' '}<a href="https://therapywithben.uk/" rel="noopener noreferrer" target="_blank">Therapy With Ben</a>
-        is the place for that.
+        That Music Therapy Lot focuses on music therapy, school consultation, and supervision. If you are looking for standalone talking therapy or integrative psychotherapy, visit
+        {' '}<a href="https://therapywithben.uk/" rel="noopener noreferrer" target="_blank">Therapy With Ben</a>.
       </p>
       <p class="contact-crisis">
         Please note: Messages sent via this site are for general enquiries only.
@@ -32,7 +30,7 @@ const formAction = 'https://formsubmit.co/hello@thatmusictherapylot.uk';
     </div>
 
     <form class="contact-form reveal" action={formAction} method="POST">
-      <input type="hidden" name="_subject" value="Website enquiry — That Music Therapy Lot" />
+      <input type="hidden" name="_subject" value="Website enquiry: That Music Therapy Lot" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_template" value="table" />
       <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -49,9 +47,10 @@ const formAction = 'https://formsubmit.co/hello@thatmusictherapylot.uk';
         I’m enquiring about
         <select name="enquiry_type" required>
           <option value="">Please select</option>
-          <option value="Therapy">Music therapy for myself</option>
+          <option value="Intro call">Free 15-minute intro call</option>
+          <option value="Therapy">Music therapy for myself or my child</option>
           <option value="Online music therapy">Online music therapy</option>
-          <option value="Consulting">Institutional / workplace consultation</option>
+          <option value="Consulting">Schools &amp; consultation</option>
           <option value="Supervision">Clinical supervision</option>
           <option value="SECAT">SECAT®</option>
           <option value="Other">Something else</option>
@@ -63,7 +62,7 @@ const formAction = 'https://formsubmit.co/hello@thatmusictherapylot.uk';
       </label>
       <button class="btn btn--primary" type="submit">Send message</button>
       <p class="form-note">
-        Your message is sent to hello@thatmusictherapylot.uk.
+        Your message is sent to hello@thatmusictherapylot.uk. There is nothing to commit to by writing.
       </p>
     </form>
   </div>

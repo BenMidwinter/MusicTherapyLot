@@ -2,18 +2,19 @@
 const pathname = Astro.url.pathname;
 
 const links = [
-  { href: '/process-based-music-therapy', label: 'Process-Based Music Therapy' },
+  { href: '/', label: 'Home' },
   { href: '/therapy', label: 'Therapy' },
   { href: '/online-work', label: 'Online Work' },
-  { href: '/consulting', label: 'Consulting' },
-  { href: '/supervision', label: 'Supervision' },
+  { href: '/consulting', label: 'Schools & Consultation' },
   { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-  { href: 'https://secat.app/', label: 'SECAT®', external: true },
+  { href: '/theoretical-stance', label: 'Theoretical Stance' },
 ];
 
-const isCurrent = (href: string) =>
-  pathname === href || pathname.startsWith(`${href}/`);
+const isCurrent = (href: string) => {
+  if (href === '/') return pathname === '/' || pathname === '';
+  const path = pathname.replace(/\/$/, '') || '/';
+  return path === href || path.startsWith(`${href}/`);
+};
 ---
 
 <header class="site-header">

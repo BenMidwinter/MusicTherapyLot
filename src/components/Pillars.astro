@@ -1,34 +1,44 @@
 ---
+const paths = [
+  {
+    label: 'Children and young people',
+    title: 'Children & young people',
+    text: 'Creative, non-verbal therapy in East London or online, including specialist home-based support for young people experiencing Emotionally Based School Avoidance (EBSA), anxiety, or neurodivergence.',
+    href: '/online-work',
+    cta: 'Explore Online Work & EBSA Support',
+  },
+  {
+    label: 'Parents, carers and adults',
+    title: 'Parents, carers & adults',
+    text: 'A restorative space for parents and carers holding a lot at home, as well as adults living with chronic fatigue, burnout, or overwhelm who want gentle, practical support.',
+    href: '/therapy',
+    cta: 'See How Therapy Sessions Work',
+  },
+  {
+    label: 'Schools and supervision',
+    title: 'Schools, SENCOs & clinical supervision',
+    text: 'Alongside direct clinical work, Ben partners with schools and Multi-Academy Trusts on SEND consultation, and offers online clinical supervision for music therapists and trainees.',
+    href: '/consulting',
+    cta: 'View Schools & Consultation',
+  },
+];
 ---
 
-<section class="section section--tight" id="pillars" aria-labelledby="pillars-title">
-  <p class="section__eyebrow reveal">What we stand on</p>
-  <h2 class="section__title reveal" id="pillars-title">Three pillars.</h2>
+<section class="section" id="who" aria-labelledby="who-title">
+  <p class="section__eyebrow reveal">How I can help</p>
+  <h2 class="section__title reveal" id="who-title">Support Tailored to You, Your Family, or Your School</h2>
 
-  <div class="pillars">
-    <article class="pillar reveal">
-      <h3>Clinical practice</h3>
-      <p>
-        Process-based music therapy with an emphasis on measurable change —
-        not a last resort, but a powerful first language for what words can’t hold.
-      </p>
-    </article>
-    <article class="pillar reveal">
-      <h3>Consulting</h3>
-      <p>
-        Integrated clinical partnership for education, care, and specialist
-        settings — building capacity, stabilizing placements, and meeting need
-        at every tier of the organization.
-      </p>
-    </article>
-    <article class="pillar reveal">
-      <h3>Innovation &amp; measurement</h3>
-      <p>
-        Outcome tools designed for creative arts therapies, including
-        {' '}<a href="https://secat.app/" rel="noopener noreferrer" target="_blank">SECAT®</a>
-        — so efficacy can be shown without losing the humanity of the work.
-      </p>
-    </article>
+  <div class="pathways pathways--three">
+    {
+      paths.map((path) => (
+        <a class="pathway reveal" href={path.href}>
+          <p class="pathway__label">{path.label}</p>
+          <h3 class="pathway__title">{path.title}</h3>
+          <p class="pathway__text">{path.text}</p>
+          <p class="pathway__cta">{path.cta} →</p>
+        </a>
+      ))
+    }
   </div>
 </section>
 
