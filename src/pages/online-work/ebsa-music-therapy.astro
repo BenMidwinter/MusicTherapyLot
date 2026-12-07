@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const email = 'hello@thatmusictherapylot.uk';
+const mailto = `mailto:${email}`;
+
+const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
+
+const title =
+  'EBSA & Online Music Therapy | Supporting Emotionally Based School Avoidance | That Music Therapy Lot';
+const description =
+  'Specialist online music therapy for children and young people experiencing Emotionally Based School Avoidance (EBSA). Non-linguistic, home-based support from former National Online School Therapy Lead Ben Richardson.';
+
+const reasons = [
+  {
+    title: 'No shift in environment',
+    text: 'Sessions happen inside the young person’s own home: the one place where their nervous system already knows the rules. Removing travel and unfamiliar waiting rooms lowers the demand before we even say hello.',
+  },
+  {
+    title: 'A non-linguistic intervention',
+    text: 'Young people don’t have to talk about what happened, explain feelings they don’t have words for, or sit under direct questioning. Through music, playlisting, songwriting, or real-time browser tools, they can express what is going on safely and indirectly.',
+  },
+  {
+    title: 'Camera-off and zero-pressure pacing',
+    text: 'A young person can keep their camera off, communicate via chat, or simply listen while I play. If they struggle to join on a difficult day, I remain present for their full 50 minutes, so they experience an adult who stays steady without demanding compliance.',
+  },
+  {
+    title: 'Building therapy resilience, and a bridge to next steps',
+    text: 'Over time, creative sessions rebuild trust in a safe therapeutic relationship. Once that trust is established, many young people feel ready to think about next steps, and often choose to move into talking therapies such as Acceptance and Commitment Therapy or integrative psychotherapy. I offer those too, as an accredited Integrative Psychotherapist, so they don’t have to start over with someone new.',
+  },
+];
+
+const commissioning = [
+  {
+    title: 'For parents and carers',
+    text: 'You can refer directly for private online sessions without waiting for a formal diagnosis or school sign-off.',
+    href: '/online-work/carer-support',
+    cta: 'Looking for support for yourself as well?',
+  },
+  {
+    title: 'For SENCOs, schools and local authorities',
+    text: 'Online music therapy can be commissioned as part of an Alternative Provision package, EHCP Section F provision, or a stepped re-engagement plan. I provide clear, functional progress summaries to support reviews, while protecting the young person’s therapeutic confidentiality.',
+  },
+  {
+    title: 'What’s needed',
+    text: 'A laptop or tablet, a quiet room at home, and headphones if possible. No instruments or musical experience are needed.',
+  },
+];
+
+const related = [
+  {
+    href: '/online-work',
+    label: 'Overview',
+    title: 'Online work',
+    text: 'How remote sessions run for children, adults with chronic fatigue, carers, and supervisees.',
+    cta: 'Back to online work',
+  },
+  {
+    href: '/online-work/carer-support',
+    label: 'For the adults around them',
+    title: 'Support for parents and carers',
+    text: 'A separate, restorative space for the people holding everything together at home.',
+    cta: 'Explore carer support',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is EBSA a diagnosis?',
+    answer:
+      'No. EBSA is not a clinical diagnosis. It is a presentation: a visible signal that something underneath has become unsustainable. It is increasingly written into Education, Health and Care Plans (EHCPs) as though it were a diagnosis, often without a clear treatment route.',
+  },
+  {
+    question: 'Why can clinic-based talking therapy be hard when a young person is avoiding school?',
+    answer:
+      'EBSA is often rooted in a deep mistrust of authority figures and systems. When a young person has felt unheard, overwhelmed, or unsafe around adults in authority, a traditional clinic and direct questioning can trigger the same shutdown as the school gate.',
+  },
+  {
+    question: 'Can parents refer without a diagnosis or school sign-off?',
+    answer:
+      'Yes. Parents and carers can refer directly for private online sessions without waiting for a formal diagnosis or school sign-off.',
+  },
+  {
+    question: 'Can schools and local authorities commission this work?',
+    answer:
+      'Yes. Online music therapy can be commissioned as part of an Alternative Provision package, EHCP Section F provision, or a stepped re-engagement plan. Progress summaries support reviews while protecting the young person’s therapeutic confidentiality.',
+  },
+  {
+    question: 'Does the young person have to talk about what happened?',
+    answer:
+      'No. This is a non-linguistic intervention. They can use music, playlisting, songwriting, or real-time browser tools such as Soundtray and Mandaloop, keep the camera off, communicate by chat, or simply listen.',
+  },
+];
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonical}#service`,
+  name: 'EBSA and Online Music Therapy',
+  serviceType: 'Online music therapy for emotionally based school avoidance',
+  description,
+  url: canonical,
+  provider: { '@id': `${siteUrl}/#ben` },
+  areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: mailto,
+    availableLanguage: 'en-GB',
+  },
+  audience: {
+    '@type': 'PeopleAudience',
+    audienceType: 'Children and young people experiencing emotionally based school avoidance, their parents, carers, SENCOs, schools, and local authorities',
+  },
+  inLanguage: 'en-GB',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  url: canonical,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Online Work',
+      item: `${siteUrl}/online-work/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'EBSA & Online Music Therapy',
+      item: canonical,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords="EBSA music therapy, emotionally based school avoidance therapy online, non-linguistic therapy for EBSA, EHCP music therapy, online music therapy for school avoidance"
+  extraJsonLd={[serviceLd, faqLd, breadcrumbLd]}
+>
+  <Header />
+  <main id="main" class="service-page">
+    <header class="page-hero">
+      <Breadcrumbs
+        items={[
+          { label: 'Online Work', href: '/online-work' },
+          { label: 'EBSA & Online Music Therapy' },
+        ]}
+      />
+      <p class="section__eyebrow reveal">EBSA and online music therapy</p>
+      <h1 class="page-hero__title reveal">
+        EBSA and Online Music Therapy: Rebuilding Trust Where Young People Feel Safe
+      </h1>
+      <p class="page-hero__lede reveal">
+        When a child or young person cannot attend school, families and schools often feel stuck between mounting pressure and diminishing options. Online music therapy offers a gentle, non-linguistic way to support young people experiencing Emotionally Based School Avoidance (EBSA), starting right where they are, without forcing them through another unfamiliar door.
+      </p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href={mailto}>
+          Email {email} to discuss an individual referral or school package
+        </a>
+      </div>
+    </header>
+
+    <div class="section section--tight" style="padding-top: 0;">
+      <figure class="page-visual reveal">
+        <img
+          src="/images/web/BoomWhackers.jpg"
+          alt="Colourful boomwhackers laid out for music-making"
+          width="2400"
+          height="1350"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+
+    <section class="section section--tight" aria-labelledby="reframing-title">
+      <div class="prose reveal">
+        <h2 id="reframing-title">EBSA Is a Presentation, Not a Diagnosis</h2>
+        <p>
+          One of the biggest challenges in supporting school avoidance right now is how EBSA is framed. EBSA is not a clinical diagnosis, yet it is increasingly written into Education, Health and Care Plans (EHCPs) as though it were one, leaving parents and SENCOs without a clear, workable treatment route.
+        </p>
+        <p>
+          In reality, EBSA is a presentation: a visible signal that something underneath has become unsustainable. Every young person’s root causes are different, and they need to be understood carefully rather than pushed aside. Very often, at the heart of EBSA sits a deep mistrust of authority figures and systems. When a young person has felt unheard, overwhelmed, or unsafe around adults in authority, traditional clinic-based talking therapy can trigger the exact same shutdown as the school gate.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <p class="section__eyebrow reveal">Why online music therapy fits</p>
+      <h2 class="section__title reveal" id="why-title">How Online Music Therapy Helps When Talking Feels Too Hard</h2>
+      <p class="section__lede reveal">
+        Drawing on my background heading up the therapy team at the National Online School, online music therapy addresses the specific barriers that keep young people locked out of support.
+      </p>
+      <div class="card-grid card-grid--2">
+        {
+          reasons.map((reason) => (
+            <article class="soft-card reveal">
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="tool-note reveal">
+        When we want to make music together without extra gear, we use
+        {' '}<a href="https://soundtray.secat.app" target="_blank" rel="noopener noreferrer">Soundtray</a>,
+        a shared virtual therapy room and musical sandtray, and
+        {' '}<a href="https://mandaloop.secat.app" target="_blank" rel="noopener noreferrer">Mandaloop</a>,
+        a browser-based loop and pattern tool. Both open in the browser, with nothing to install.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="commission-title">
+      <p class="section__eyebrow reveal">For parents, carers and schools</p>
+      <h2 class="section__title reveal" id="commission-title">Commissioning &amp; Practical Details</h2>
+      <div class="card-grid card-grid--2">
+        {
+          commissioning.map((item) => (
+            <article class="soft-card reveal">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              {item.href && item.cta && (
+                <p class="soft-card__more">
+                  <a href={item.href}>{item.cta} →</a>
+                </p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <p class="section__eyebrow reveal">Common questions</p>
+      <h2 class="section__title reveal" id="faq-title">Clear answers for families and schools.</h2>
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <article class="faq-item reveal">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title">
+      <p class="section__eyebrow reveal">Related</p>
+      <h2 class="section__title reveal" id="paths-title">The wider online work.</h2>
+      <div class="pathways">
+        {
+          related.map((item) => (
+            <a class="pathway reveal" href={item.href}>
+              <p class="pathway__label">{item.label}</p>
+              <h3 class="pathway__title">{item.title}</h3>
+              <p class="pathway__text">{item.text}</p>
+              <p class="pathway__cta">{item.cta} →</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section section--tight" id="get-in-touch" aria-labelledby="cta-title">
+      <div class="consult-cta reveal">
+        <h2 id="cta-title">Talk it through</h2>
+        <p>
+          To talk through whether online music therapy could support a young person you care for or work with, email
+          {' '}<a href={mailto}>{email}</a>.
+        </p>
+        <a class="btn btn--primary" href={mailto}>
+          Email {email} to discuss an individual referral or school package
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

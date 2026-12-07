@@ -5,6 +5,7 @@ interface Props {
   title?: string;
   description?: string;
   keywords?: string;
+  extraJsonLd?: unknown[];
 }
 
 const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
@@ -20,6 +21,7 @@ const {
   title = brandTitle,
   description = defaultDescription,
   keywords = defaultKeywords,
+  extraJsonLd = [],
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -184,6 +186,11 @@ const jsonLd = {
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      extraJsonLd.map((block) => (
+        <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

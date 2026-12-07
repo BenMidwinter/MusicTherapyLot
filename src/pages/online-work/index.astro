@@ -1,0 +1,368 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const email = 'hello@thatmusictherapylot.uk';
+const mailto = `mailto:${email}`;
+
+const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
+
+const title =
+  'Online Music Therapy UK | Remote Sessions for Children, Young People & Adults | That Music Therapy Lot';
+const description =
+  'Personable, HCPC-registered online music therapy from former National Online School Therapy Lead Ben Richardson. Accessible sessions for children, young people, adults with chronic fatigue, and carers: no instruments or musical experience needed.';
+
+const insights = [
+  {
+    number: '01',
+    title: 'Not an “instead of”. An “as well as.”',
+    text: 'Online therapy is not a second-best substitute for an in-person clinic. For many people, it is a distinct, legitimate therapeutic space with its own strengths, and for some, it is the bridge that makes in-person support possible later on.',
+  },
+  {
+    number: '02',
+    title: 'It meets you inside your real life',
+    text: 'Online work sits within the primary context of your day-to-day world. Working from your own home allows genuine contact with the present moment, helping insights and coping strategies land where you actually live rather than staying trapped in a clinic room.',
+  },
+  {
+    number: '03',
+    title: 'It reaches people who would otherwise be missed',
+    text: 'Geography, energy levels, anxiety, or caring responsibilities should not lock anyone out of good therapy. Online sessions remove the barrier of the commute, so support remains consistent even on hard weeks.',
+  },
+];
+
+const audiences = [
+  {
+    title: 'Children and young people',
+    text: 'Especially young people who feel overwhelmed by unfamiliar clinical spaces, sensory demands, or face-to-face questioning.',
+    href: '/online-work/ebsa-music-therapy',
+    cta: 'Read more on EBSA and online music therapy',
+  },
+  {
+    title: 'Adults living with chronic fatigue and energy-limiting conditions',
+    text: 'When getting dressed and travelling to an appointment costs half your week’s energy envelope, therapy should not drain you before you even begin. I work regularly with clients managing chronic fatigue, pacing sessions gently and pairing creative work with Acceptance and Commitment Therapy (ACT) principles, so you can live meaningfully alongside fluctuating energy.',
+  },
+  {
+    title: 'Parents and carers',
+    text: 'Supporting a young person through a tough period takes an enormous toll, and carers rarely have three spare hours for a round-trip appointment. Online sessions fit into a snatched hour between responsibilities.',
+    href: '/online-work/carer-support',
+    cta: 'Explore online support for parents and carers',
+  },
+  {
+    title: 'Anyone seeking accessible, low-pressure support',
+    text: 'Whether you live rurally without a local HCPC-registered music therapist, or you simply regulate better in your own space, online work adapts to you.',
+  },
+];
+
+const sessions = [
+  {
+    title: 'Supportive Music and Imagery (SMI)',
+    text: 'A gentle, low-pressure way of listening to carefully chosen music while noticing imagery, feelings, or memories that arise. It is particularly helpful for building gratitude, grounding yourself, and reconnecting with the things in your life that are quietly going well.',
+  },
+  {
+    title: 'Playlisting',
+    text: 'We share music that matters to you and talk whilst listening, or simply listen together and reflect on the track afterwards. Alongside exploring identity and emotion, playlisting is a surprisingly effective way to practise divided attention skills in a natural, enjoyable way.',
+  },
+  {
+    title: 'Songwriting',
+    text: 'Ideal if you already have lyrics in your notes app, or half-formed melodies in your head, and want a steady, collaborative partner to help shape, structure, and bring the song to life.',
+  },
+  {
+    title: 'Production-based work',
+    text: 'Similar to songwriting, but geared towards people who want to create beats, tracks, or soundscapes without needing expensive studio equipment or software at home.',
+  },
+  {
+    title: 'Live improvisation and interactive browser tools',
+    text: 'If we want to make music together live, I route my keyboard directly into my audio system so the sound comes through crystal-clear rather than like a tinny video call, and I wear headphones so I can hear every nuance from your end. For younger clients, or anyone wanting instant, playful interaction without extra gear, we can also use free, real-time browser instruments together.',
+    tools: [
+      {
+        href: 'https://soundtray.secat.app',
+        label: 'Try Soundtray',
+        text: 'A shared virtual therapy room and musical sandtray where we can play and build scenes together live in your browser.',
+      },
+      {
+        href: 'https://mandaloop.secat.app',
+        label: 'Try Mandaloop',
+        text: 'A browser-based loop and pattern tool for creating rhythmic, hypnotic music together in real time, with no setup.',
+      },
+    ],
+  },
+];
+
+const practicalities = [
+  {
+    title: 'Simple setup',
+    text: 'A reasonably quiet space, a laptop or tablet, and a pair of headphones (preferred for the best sound). You do not need any instruments or musical training.',
+  },
+  {
+    title: 'Camera-off is always welcome',
+    text: 'If being on video feels tiring or intrusive, we can work with your camera off, or use text chat alongside audio, for as long as you need.',
+  },
+  {
+    title: '50 minutes that belong to you',
+    text: 'Sessions run for up to 50 minutes. If you or your child are having a really hard day and struggle to join or engage, that is completely okay. I stay in the session for your full 50 minutes. I will not go anywhere else, because that time is held for you.',
+  },
+];
+
+const related = [
+  {
+    href: '/online-work/ebsa-music-therapy',
+    label: 'For young people',
+    title: 'EBSA and online music therapy',
+    text: 'Non-linguistic, home-based support when school avoidance has made the usual routes feel impossible.',
+    cta: 'Explore EBSA support',
+  },
+  {
+    href: '/online-work/carer-support',
+    label: 'For parents and carers',
+    title: 'Support for parents and carers',
+    text: 'A restorative hour of your own, shaped around a caring schedule rather than added on top of it.',
+    cta: 'Explore carer support',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Do I need an instrument or musical training?',
+    answer:
+      'No. A reasonably quiet space, a laptop or tablet, and a pair of headphones (preferred) are enough. You do not need any instruments or musical training.',
+  },
+  {
+    question: 'Can I keep my camera off?',
+    answer:
+      'Yes. If being on video feels tiring or intrusive, you can work with your camera off, or use text chat alongside audio, for as long as you need.',
+  },
+  {
+    question: 'What happens if someone cannot join on a difficult day?',
+    answer:
+      'Sessions run for up to 50 minutes. If you or your child are having a really hard day and struggle to join or engage, that is completely okay. Ben stays in the session for the full 50 minutes, because that time is held for you.',
+  },
+  {
+    question: 'Who are online sessions for?',
+    answer:
+      'Children and young people, adults living with chronic fatigue and other energy-limiting conditions, parents and carers, and anyone who needs accessible support, including people in rural areas without a local HCPC-registered music therapist.',
+  },
+  {
+    question: 'Is clinical supervision available online?',
+    answer:
+      'Yes. Most supervision work takes place online. Get in touch at hello@thatmusictherapylot.uk to check availability.',
+  },
+];
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonical}#service`,
+  name: 'Online Music Therapy',
+  serviceType: 'Online music therapy',
+  description,
+  url: canonical,
+  provider: { '@id': `${siteUrl}/#ben` },
+  areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: mailto,
+    availableLanguage: 'en-GB',
+  },
+  audience: {
+    '@type': 'PeopleAudience',
+    audienceType:
+      'Children, young people, adults with chronic fatigue, parents and carers',
+  },
+  inLanguage: 'en-GB',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  url: canonical,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords="online music therapy UK, remote music therapist, online therapy for chronic fatigue, online clinical supervision, HCPC music therapist, Acceptance and Commitment Therapy"
+  extraJsonLd={[serviceLd, faqLd]}
+>
+  <Header />
+  <main id="main" class="service-page">
+    <header class="page-hero">
+      <p class="section__eyebrow reveal">Online work</p>
+      <h1 class="page-hero__title reveal">
+        Online Music Therapy: Accessible, Human, and Built Around Real Life
+      </h1>
+      <p class="page-hero__lede reveal">
+        You don’t need a music room, an instrument, or a single lesson behind you to benefit from music therapy, and you don’t need to travel across town to access it either.
+      </p>
+      <div class="prose page-hero__body reveal">
+        <p>
+          I’m Ben Richardson, an HCPC-registered Music Therapist and accredited Integrative Psychotherapist, offering warm, flexible online music therapy across the UK. Whether you are looking for support for a child or young person, navigating chronic fatigue or health challenges yourself, or caring for someone going through a difficult time, online sessions bring creative, relational therapy straight to where you feel safest.
+        </p>
+      </div>
+      <p class="note-callout reveal">
+        If you are a qualified therapist or trainee looking for
+        {' '}<a href="/supervision">online clinical supervision</a>, most of my supervision work takes place online.
+        {' '}<a href="#get-in-touch">Get in touch below</a> to check availability.
+      </p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+      </div>
+      <p class="signpost reveal">
+        <a href="/online-work/ebsa-music-therapy">Looking for school-avoidance support? Explore EBSA &amp; Online Music Therapy →</a>
+      </p>
+    </header>
+
+    <div class="section section--tight" style="padding-top: 0;">
+      <figure class="page-visual reveal">
+        <img
+          src="/images/web/PianoInRoom.jpg"
+          alt="A piano in a quiet room"
+          width="2400"
+          height="1350"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+
+    <section class="section" aria-labelledby="why-online-title">
+      <p class="section__eyebrow reveal">Experience and authority</p>
+      <h2 class="section__title reveal" id="why-online-title">More Than a Screen: Why Online Therapy Works</h2>
+      <p class="section__lede reveal">
+        Before focusing on my independent practice, I spent extensive time working online with children and young adults, including heading up the therapy team at the National Online School. Leading a multidisciplinary team in a fully online setting shaped three principles that guide every session I run today.
+      </p>
+      <div class="card-grid card-grid--3">
+        {
+          insights.map((insight) => (
+            <article class="soft-card reveal">
+              <p class="soft-card__index">{insight.number}</p>
+              <h3>{insight.title}</h3>
+              <p>{insight.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="who-title">
+      <p class="section__eyebrow reveal">Who online sessions are for</p>
+      <h2 class="section__title reveal" id="who-title">Designed for People Who Find Travel Difficult or Overwhelming</h2>
+      <div class="card-grid card-grid--2">
+        {
+          audiences.map((audience) => (
+            <article class="soft-card reveal">
+              <h3>{audience.title}</h3>
+              <p>{audience.text}</p>
+              {audience.href && audience.cta && (
+                <p class="soft-card__more">
+                  <a href={audience.href}>{audience.cta} →</a>
+                </p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sessions-title">
+      <p class="section__eyebrow reveal">What online sessions look like</p>
+      <h2 class="section__title reveal" id="sessions-title">Friendly, Flexible Ways We Can Work Together</h2>
+      <p class="section__lede reveal">
+        Every session is shaped around what feels comfortable and useful for you. You never have to perform, sing, or “be musical”.
+      </p>
+      <div class="tier-list">
+        {
+          sessions.map((session) => (
+            <article class="tier reveal">
+              <h3 class="tier__focus">{session.title}</h3>
+              <div class="tier__body">
+                <p>{session.text}</p>
+                {session.tools && (
+                  <ul>
+                    {session.tools.map((tool) => (
+                      <li>
+                        <a href={tool.href} target="_blank" rel="noopener noreferrer">
+                          {tool.label}
+                        </a>
+                        {': '}
+                        {tool.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="practical-title">
+      <p class="section__eyebrow reveal">Practicalities and the low-demand promise</p>
+      <h2 class="section__title reveal" id="practical-title">What You Need (And What Happens on Tough Days)</h2>
+      <div class="card-grid card-grid--3">
+        {
+          practicalities.map((item) => (
+            <article class="soft-card reveal">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title">
+      <p class="section__eyebrow reveal">Go further</p>
+      <h2 class="section__title reveal" id="paths-title">Two places to go next.</h2>
+      <div class="pathways">
+        {
+          related.map((item) => (
+            <a class="pathway reveal" href={item.href}>
+              <p class="pathway__label">{item.label}</p>
+              <h3 class="pathway__title">{item.title}</h3>
+              <p class="pathway__text">{item.text}</p>
+              <p class="pathway__cta">{item.cta} →</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <p class="section__eyebrow reveal">Common questions</p>
+      <h2 class="section__title reveal" id="faq-title">Practical details, in one place.</h2>
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <article class="faq-item reveal">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section section--tight" id="get-in-touch" aria-labelledby="cta-title">
+      <div class="consult-cta reveal">
+        <h2 id="cta-title">Ready to Have a Chat?</h2>
+        <p>
+          If you’d like to ask questions, check availability, or explore whether online music therapy feels like a good fit for you, your child, or your school, send an email. No referral form is required.
+        </p>
+        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -118,7 +118,7 @@ a:hover {
 }
 
 .site-header__inner {
-  width: min(1100px, calc(100% - 2.5rem));
+  width: min(1180px, calc(100% - 2.5rem));
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -153,13 +153,14 @@ a:hover {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2vw, 1.35rem);
+  gap: clamp(0.55rem, 1.15vw, 0.95rem);
 }
 
 .site-nav a {
   color: var(--color-ink-soft);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -198,7 +199,7 @@ a:hover {
   display: block;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1160px) {
   .nav-toggle {
     display: block;
   }
@@ -1663,4 +1664,204 @@ a:hover {
   .hero__atmosphere::after {
     animation: none;
   }
+}
+
+.page-hero .hero__actions {
+  margin-top: 1.75rem;
+}
+
+.page-hero__body {
+  margin-top: var(--space-md);
+  max-width: var(--measure-wide);
+}
+
+.page-hero__body p:last-child {
+  margin-bottom: 0;
+}
+
+.note-callout {
+  margin: var(--space-md) 0 0;
+  max-width: var(--measure-wide);
+  padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+  border-left: 2px solid rgba(110, 80, 132, 0.28);
+  color: var(--color-ink-soft);
+}
+
+.signpost {
+  margin: 1rem 0 0;
+  max-width: var(--measure-wide);
+}
+
+.signpost a {
+  color: var(--color-plum-deep);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(110, 80, 132, 0.3);
+}
+
+.signpost a:hover {
+  color: var(--color-ink);
+}
+
+.breadcrumbs {
+  margin: 0 0 var(--space-md);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.breadcrumbs a {
+  color: var(--color-plum-deep);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-ink);
+}
+
+.breadcrumbs [aria-current='page'] {
+  color: var(--color-ink);
+}
+
+.breadcrumbs__sep {
+  color: var(--color-plum);
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 760px) {
+  .card-grid--2 {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg) var(--space-xl);
+  }
+}
+
+@media (min-width: 860px) {
+  .card-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg) var(--space-md);
+  }
+}
+
+.soft-card {
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(110, 80, 132, 0.16);
+}
+
+.soft-card__index {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-plum);
+}
+
+.soft-card h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: var(--color-plum);
+  line-height: 1.25;
+}
+
+.soft-card p {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.soft-card p + p,
+.soft-card .soft-card__more {
+  margin-top: 0.8rem;
+}
+
+.soft-card a:not(.btn) {
+  color: var(--color-plum-deep);
+}
+
+.tier__body {
+  max-width: var(--measure-wide);
+  color: var(--color-ink-soft);
+}
+
+.tier__body p {
+  margin: 0;
+}
+
+.tier__body p + p,
+.tier__body ul {
+  margin-top: 0.75rem;
+}
+
+.tier__body ul {
+  margin-bottom: 0;
+  padding-left: 1.15rem;
+}
+
+.tier__body li + li {
+  margin-top: 0.55rem;
+}
+
+.tool-note {
+  margin: var(--space-lg) 0 0;
+  max-width: var(--measure-wide);
+  color: var(--color-ink-soft);
+}
+
+.service-page .section__title {
+  max-width: 28ch;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0;
+}
+
+.faq-item {
+  padding: var(--space-md) 0;
+  border-top: 1px solid rgba(110, 80, 132, 0.16);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid rgba(110, 80, 132, 0.16);
+}
+
+.faq-item h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: var(--color-teal);
+  max-width: 36rem;
+}
+
+.faq-item p {
+  margin: 0;
+  max-width: var(--measure-wide);
+  color: var(--color-ink-soft);
+}
+
+.hero__actions .btn,
+.consult-cta .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }

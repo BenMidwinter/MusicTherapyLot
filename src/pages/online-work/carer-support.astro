@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const email = 'hello@thatmusictherapylot.uk';
+const mailto = `mailto:${email}`;
+
+const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
+
+const title =
+  'Online Therapy & Support for Parents and Carers UK | That Music Therapy Lot';
+const description =
+  'Dedicated online music therapy and ACT-informed psychotherapy for parents and carers supporting young people through challenging times. Flexible 50-minute sessions from home.';
+
+const reasons = [
+  {
+    title: 'No commute, no childcare puzzle',
+    text: 'You log on from your kitchen table, sofa, or parked car, and step straight back into your day when the 50 minutes finish.',
+  },
+  {
+    title: 'Grounded in your real environment',
+    text: 'Because sessions take place inside your actual day-to-day context, we work directly with the real pressures and moments you are navigating right now.',
+  },
+  {
+    title: 'Held time, even on chaotic days',
+    text: 'Sessions last up to 50 minutes. If a crisis flares up at home and you are late, or struggling to focus, I stay right there for your full 50 minutes. There is no judgement, and you never have to perform being okay.',
+  },
+];
+
+const approaches = [
+  {
+    title: 'Supportive Music and Imagery (SMI) and listening',
+    text: 'A calm, low-demand way to step out of hyper-vigilance, notice what is still steady and good in your life, and give your nervous system genuine rest.',
+  },
+  {
+    title: 'Playlisting and musical reflection',
+    text: 'Exploring the music that carries you through hard seasons, or using shared listening as a breather from constant problem-solving.',
+  },
+  {
+    title: 'ACT-informed integrative support',
+    text: 'Using Acceptance and Commitment Therapy (ACT) principles to help you carry heavy emotions and uncertainty without burning out, reconnect with your own identity beyond the caring role, and make workable choices one step at a time.',
+  },
+];
+
+const related = [
+  {
+    href: '/online-work',
+    label: 'Overview',
+    title: 'Online work',
+    text: 'Remote music therapy for children, young people, adults with chronic fatigue, and carers.',
+    cta: 'Back to online work',
+  },
+  {
+    href: '/online-work/ebsa-music-therapy',
+    label: 'If school is the crisis',
+    title: 'EBSA and online music therapy',
+    text: 'Home-based, non-linguistic support for a young person who cannot currently get through the school gate.',
+    cta: 'Explore EBSA support',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Do I need any musical experience?',
+    answer:
+      'No. You do not need a musical background, an instrument, or your camera turned on. Sessions are shaped around what you can manage that week.',
+  },
+  {
+    question: 'How do sessions fit around caring?',
+    answer:
+      'You log on from wherever you are, including a kitchen table, sofa, or parked car, and step straight back into your day when the 50 minutes finish. There is no commute and no childcare puzzle to solve first.',
+  },
+  {
+    question: 'What if a crisis flares up at home?',
+    answer:
+      'Sessions last up to 50 minutes. If you are late or struggling to focus, Ben stays for the full 50 minutes. There is no judgement, and you never have to perform being okay.',
+  },
+  {
+    question: 'What kinds of support are available?',
+    answer:
+      'Sessions are tailored week to week. That might be Supportive Music and Imagery, shared listening and playlisting, or ACT-informed integrative psychotherapy for carrying heavy emotions without burning out.',
+  },
+];
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonical}#service`,
+  name: 'Online Therapy for Parents and Carers',
+  serviceType: 'Online music therapy and ACT-informed psychotherapy for parents and carers',
+  description,
+  url: canonical,
+  provider: { '@id': `${siteUrl}/#ben` },
+  areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    serviceUrl: mailto,
+    availableLanguage: 'en-GB',
+  },
+  audience: {
+    '@type': 'PeopleAudience',
+    audienceType: 'Parents, foster carers, and kinship carers in the United Kingdom',
+  },
+  inLanguage: 'en-GB',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  url: canonical,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Online Work',
+      item: `${siteUrl}/online-work/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Support for Parents & Carers',
+      item: canonical,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords="online therapy for parents and carers UK, carer burnout support, online music therapy for parents, ACT therapy for carers, foster carer support, kinship carer therapy"
+  extraJsonLd={[serviceLd, faqLd, breadcrumbLd]}
+>
+  <Header />
+  <main id="main" class="service-page">
+    <header class="page-hero">
+      <Breadcrumbs
+        items={[
+          { label: 'Online Work', href: '/online-work' },
+          { label: 'Support for Parents & Carers' },
+        ]}
+      />
+      <p class="section__eyebrow reveal">Parents and carers</p>
+      <h1 class="page-hero__title reveal">
+        Online Support for Parents and Carers: A Space That Holds You Too
+      </h1>
+      <p class="page-hero__lede reveal">
+        When you are caring for a child or young person going through a difficult time, whether around
+        {' '}<a href="/online-work/ebsa-music-therapy">school avoidance</a>,
+        neurodivergence, mental health, or chronic illness, almost every ounce of energy goes into advocating, holding things together, and putting out fires. Very little is left for you.
+      </p>
+      <div class="prose page-hero__body reveal">
+        <p>
+          Supporting parents and carers, including foster carers and kinship carers, is one of the parts of my work I value most. Online therapy gives you a grounded, restorative space of your own that fits the reality of a caring schedule, even if all you can manage is a snatched hour between school runs, phone calls, and appointments.
+        </p>
+      </div>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+      </div>
+    </header>
+
+    <div class="section section--tight" style="padding-top: 0;">
+      <figure class="page-visual reveal">
+        <img
+          src="/images/web/GuitarSoundBowl.jpg"
+          alt="Close-up of a classical guitar soundhole and strings"
+          width="2400"
+          height="1350"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+
+    <section class="section" aria-labelledby="schedule-title">
+      <p class="section__eyebrow reveal">Designed around a caring schedule</p>
+      <h2 class="section__title reveal" id="schedule-title">Therapy That Doesn’t Add Another Logistical Burden</h2>
+      <div class="card-grid card-grid--3">
+        {
+          reasons.map((reason) => (
+            <article class="soft-card reveal">
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="approach-title">
+      <p class="section__eyebrow reveal">How we work together</p>
+      <h2 class="section__title reveal" id="approach-title">Restorative Music Therapy Meets Practical Psychological Support</h2>
+      <p class="section__lede reveal">
+        As both an HCPC-registered Music Therapist and an accredited Integrative Psychotherapist, I tailor sessions to what you actually need that week, whether that is deep decompression or practical psychological grounding.
+      </p>
+      <div class="card-grid card-grid--3">
+        {
+          approaches.map((approach) => (
+            <article class="soft-card reveal">
+              <h3>{approach.title}</h3>
+              <p>{approach.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="practical-title">
+      <div class="prose reveal">
+        <h2 id="practical-title">No performance required</h2>
+        <p>
+          You don’t need any musical background, an instrument, or even your camera turned on if you are exhausted. Sessions are up to 50 minutes, and that time stays yours even when home life is chaotic.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <p class="section__eyebrow reveal">Common questions</p>
+      <h2 class="section__title reveal" id="faq-title">A few practical questions.</h2>
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <article class="faq-item reveal">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title">
+      <p class="section__eyebrow reveal">Related</p>
+      <h2 class="section__title reveal" id="paths-title">Related pages.</h2>
+      <div class="pathways">
+        {
+          related.map((item) => (
+            <a class="pathway reveal" href={item.href}>
+              <p class="pathway__label">{item.label}</p>
+              <h3 class="pathway__title">{item.title}</h3>
+              <p class="pathway__text">{item.text}</p>
+              <p class="pathway__cta">{item.cta} →</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section section--tight" id="get-in-touch" aria-labelledby="cta-title">
+      <div class="consult-cta reveal">
+        <h2 id="cta-title">Carve out a space for yourself</h2>
+        <p>
+          If you’d like a regular or flexible space of your own, email
+          {' '}<a href={mailto}>{email}</a>.
+        </p>
+        <a class="btn btn--primary" href={mailto}>Get in touch at {email}</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
