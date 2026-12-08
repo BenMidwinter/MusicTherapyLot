@@ -1,0 +1,55 @@
+---
+const formats = [
+  {
+    title: 'Making music together',
+    text: 'Playing instruments freely, or using real-time browser tools online, with no expectations of playing “right”.',
+  },
+  {
+    title: 'Talking',
+    text: 'Music therapy doesn’t mean that talking therapy can’t happen. I am trained as an integrative psychotherapist, comfortably using talking therapy techniques alongside my music therapy.',
+  },
+  {
+    title: 'Listening and playlisting',
+    text: 'Sharing tracks that matter to you, exploring why they resonate, or building new playlists of familiar music to ground yourself.',
+  },
+  {
+    title: 'Songwriting and creating',
+    text: 'Turning thoughts, stories, or half-formed ideas into lyrics, beats, or soundscapes at your own pace.',
+  },
+  {
+    title: 'Supportive Music and Imagery (SMI)',
+    text: 'Gentle, guided listening to build calm, grounding, and awareness of what is steady and going well in your life.',
+  },
+  {
+    title: 'Quiet, held space',
+    text: 'Some weeks are full of sound, others need stillness. If you or your child are having a difficult day, the time remains yours without pressure.',
+  },
+];
+---
+
+<section class="section" aria-labelledby="sessions-title">
+  <p class="section__eyebrow reveal">At Home, or On the Call</p>
+  <h2 class="section__title reveal" id="sessions-title">What Music Therapy Sessions Actually Look Like</h2>
+  <p class="section__lede reveal">
+    Every 50-minute session is shaped around what feels comfortable and useful for you on the day. Depending on whether we meet at your home in and around Walthamstow, E17, or East London, or online, we might explore:
+  </p>
+  <figure class="page-visual reveal">
+    <img
+      src="/images/web/BoomWhackers.jpg"
+      alt="Colourful boomwhackers and percussion instruments used for playful, low-pressure music therapy"
+      width="2400"
+      height="1350"
+      loading="lazy"
+    />
+  </figure>
+  <div class="tier-list">
+    {
+      formats.map((format) => (
+        <article class="tier reveal">
+          <h3 class="tier__focus">{format.title}</h3>
+          <p class="tier__delivery">{format.text}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

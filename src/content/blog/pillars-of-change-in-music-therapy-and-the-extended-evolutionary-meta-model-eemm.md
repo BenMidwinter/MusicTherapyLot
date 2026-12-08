@@ -121,3 +121,5 @@ If we want assessment in music therapy that captures the nuance of our work with
 I’ve been exploring this bridge between music therapy, process-based therapy, and relational frame theory — and how symbolic, relational learning operates in the music room — in a forthcoming paper.  I’ll be speaking about this exact intersection at the BAMT conference this November.  If you’re grappling with these questions or are curious about how RFT underpins process-based music therapy, do attend my session on Sunday 22nd November at 4:30pm.  Alternatively, I’m always happy to speak about these ideas if anybody wants to reach out for a discussion.
 
 [hello@thatmusictherapylot.uk](mailto:hello@thatmusictherapylot.uk)
+
+This is also why population-specific tools struggle with [neurodivergent clients](/therapy/for-neurodivergence/), and why school teams often need a different conversation. That conversation is the work of [SEMH consultation](/consulting/).

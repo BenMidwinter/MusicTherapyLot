@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { canonicalHref, serviceJsonLd, siteOrigin } from '../lib/schema';
 
 const tiers = [
   {
@@ -129,8 +130,18 @@ const reasons = [
 ---
 
 <BaseLayout
-  title="Schools & Consultation | That Music Therapy Lot"
-  description="Walthamstow SEND consultant and institutional consultation for education, care and specialist settings in London. Strategic SEND consultancy and clinical partnership for MATs, alternative provision, and care providers."
+  title="Music Therapy & SEMH Consultation for Schools in Waltham Forest"
+  description="Tiered music therapy, EBSA pathways, and SEMH consultation for schools, MATs, and alternative provisions in Waltham Forest and East London."
+  extraJsonLd={[
+    serviceJsonLd({
+      siteUrl: siteOrigin(Astro.site),
+      canonical: canonicalHref(Astro.site, Astro.url.pathname),
+      name: 'Schools and SEMH Consultation',
+      serviceType: 'Music therapy and SEMH consultation for schools',
+      description:
+        'Tiered music therapy, EBSA pathways, and SEMH consultation for schools, MATs, and alternative provisions in Waltham Forest and East London.',
+    }),
+  ]}
 >
   <Header />
   <main id="main">

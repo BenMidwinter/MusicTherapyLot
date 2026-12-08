@@ -2,14 +2,30 @@
 # GitHub Pages alone serves Astro's HTML meta-refresh redirects from the build.
 
 /home                               /                               301
-/therapyforyou                      /therapy                        301
-/professionalsandinstitutions       /consulting                     301
+/home/                              /                               301
+/therapyforyou                      /therapy/                       301
+/therapyforyou/                     /therapy/                       301
+/professionalsandinstitutions       /consulting/                    301
+/professionalsandinstitutions/      /consulting/                    301
 /contact                            /                               301
-/appointments                       /therapy                        301
-/packages                           /therapy                        301
-/online                             /therapy                        301
-/measurement                        /consulting                     301
+/contact/                           /                               301
+/appointments                       /therapy/                       301
+/appointments/                      /therapy/                       301
+/packages                           /therapy/                       301
+/packages/                          /therapy/                       301
+/online                             /online-work/                   301
+/online/                            /online-work/                   301
+/measurement                        /consulting/                    301
+/measurement/                       /consulting/                    301
 /futurefocussed                     /                               301
+/futurefocussed/                    /                               301
 /simt                               /                               301
+/simt/                              /                               301
 /new-page-3                         /                               301
-/process-based-music-therapy        /theoretical-stance             301
+/new-page-3/                        /                               301
+/process-based-music-therapy        /theoretical-stance/            301
+/process-based-music-therapy/       /theoretical-stance/            301
+/online-work/ebsa-music-therapy     /therapy/for-ebsa/              301
+/online-work/ebsa-music-therapy/    /therapy/for-ebsa/              301
+/online-work/carer-support          /therapy/for-parents-carers/    301
+/online-work/carer-support/         /therapy/for-parents-carers/    301

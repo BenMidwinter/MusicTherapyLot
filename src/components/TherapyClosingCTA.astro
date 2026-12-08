@@ -1,0 +1,20 @@
+---
+const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
+const email = 'hello@thatmusictherapylot.uk';
+const mailto = `mailto:${email}?subject=Free%2015-minute%20intro%20call`;
+---
+
+<section class="section section--tight" aria-labelledby="therapy-cta-title">
+  <div class="consult-cta reveal">
+    <h2 id="therapy-cta-title">Ready to Take the First Step?</h2>
+    <p>
+      If you’d like to ask a question, check current availability for home visits in and around Walthamstow, E17, or East London, or online, or arrange a free 15-minute intro call, send me a message. I’d be glad to hear from you.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
+    </div>
+    <p class="signpost">
+      <a href={mailto}>{email}</a>
+    </p>
+  </div>
+</section>

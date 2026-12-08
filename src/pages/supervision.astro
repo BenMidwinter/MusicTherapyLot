@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { canonicalHref, serviceJsonLd, siteOrigin } from '../lib/schema';
 
 const pillars = [
   {
@@ -74,8 +75,18 @@ const formats = [
 ---
 
 <BaseLayout
-  title="Clinical Supervision for Music Therapists — That Music Therapy Lot | Music Therapy & SEND Consultation in Walthamstow"
-  description="Process-informed clinical supervision for Music Therapists in London — deepen impact, elevate clinical voice, and move from describing what happened to formulating how it works."
+  title="Clinical Supervision for Music & Creative Arts Therapists UK"
+  description="Process-informed clinical supervision for HCPC-registered music therapists, creative arts therapists, and trainees across the UK. Grounded in ACT, RFT, and functional formulation."
+  extraJsonLd={[
+    serviceJsonLd({
+      siteUrl: siteOrigin(Astro.site),
+      canonical: canonicalHref(Astro.site, Astro.url.pathname),
+      name: 'Clinical Supervision',
+      serviceType: 'Clinical supervision for music and creative arts therapists',
+      description:
+        'Process-informed clinical supervision for HCPC-registered music therapists, creative arts therapists, and trainees across the UK. Grounded in ACT, RFT, and functional formulation.',
+    }),
+  ]}
 >
   <Header />
   <main id="main">
@@ -84,7 +95,7 @@ const formats = [
       <h1 class="page-hero__title reveal">Process-informed supervision to deepen impact &amp; elevate clinical voice</h1>
       <p class="page-hero__lede reveal">
         Moving beyond “what happened” to “how it works” — supervision grounded
-        in Process-Based Music Therapy and functional clinical thinking.
+        in <a href="/theoretical-stance/">Process-Based Music Therapy</a> and functional clinical thinking.
       </p>
       <div class="hero__actions reveal" style="margin-top: 1.75rem;">
         <a class="btn btn--primary" href="/#contact">Schedule an initial supervisory discussion</a>

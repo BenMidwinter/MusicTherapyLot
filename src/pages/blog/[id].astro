@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { blogPostingJsonLd, canonicalHref, siteOrigin } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => {
@@ -23,11 +24,25 @@ const dateFormatter = new Intl.DateTimeFormat('en-GB', {
   month: 'long',
   year: 'numeric',
 });
+
+const siteUrl = siteOrigin(Astro.site);
+const canonical = canonicalHref(Astro.site, Astro.url.pathname);
+const published = post.data.pubDate.toISOString();
+const modified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+const articleLd = blogPostingJsonLd({
+  siteUrl,
+  canonical,
+  title: post.data.title,
+  description: post.data.description,
+  datePublished: published,
+  dateModified: modified,
+});
 ---
 
 <BaseLayout
   title={`${post.data.title} — That Music Therapy Lot | Music Therapy & SEND Consultation in Walthamstow`}
   description={post.data.description}
+  extraJsonLd={[articleLd]}
 >
   <Header />
   <main id="main">

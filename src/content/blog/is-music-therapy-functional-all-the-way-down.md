@@ -74,3 +74,5 @@ For a moment, don’t call it ‘attunement’ or ‘meeting’ - instead, look 
 When the session is over, ask yourself honestly; did tracking the function make the session feel any less meaningful?  Did it diminish the profound interpersonal connection you shared?
 
 I suspect you will find that it does the exact opposite.  Recognising that you are strategically using a symbolic language to help a client to build new, flexible ways of being, illuminates exactly why the art matters so much.
+
+If you want to see how this lands when a young person cannot get through the school gate, I have written about [music therapy for EBSA](/therapy/for-ebsa/). The wider clinical frame is [Process-Based Music Therapy](/therapy/).

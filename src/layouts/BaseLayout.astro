@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { canonicalHref, siteOrigin } from '../lib/schema';
 
 interface Props {
   title?: string;
@@ -8,7 +9,7 @@ interface Props {
   extraJsonLd?: unknown[];
 }
 
-const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
+const siteUrl = siteOrigin(Astro.site);
 const siteName = 'That Music Therapy Lot';
 const brandTitle =
   'That Music Therapy Lot | Music Therapy & SEND Consultation in Walthamstow';
@@ -24,13 +25,13 @@ const {
   extraJsonLd = [],
 } = Astro.props;
 
-const pathname = Astro.url.pathname;
-const canonical = new URL(pathname, `${siteUrl}/`).href;
+const canonical = canonicalHref(Astro.site, Astro.url.pathname);
+const pathname = new URL(canonical).pathname;
 const ogImage = new URL('/og-image.jpg', `${siteUrl}/`).href;
 const isHome = pathname === '/' || pathname === '';
 
-const orgId = `${siteUrl}/#organisation`;
-const personId = `${siteUrl}/#ben`;
+const orgId = `${siteUrl}/#practice`;
+const personId = `${siteUrl}/#practitioner`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -56,7 +57,7 @@ const jsonLd = {
       inLanguage: 'en-GB',
     },
     {
-      '@type': 'ProfessionalService',
+      '@type': ['ProfessionalService', 'MedicalBusiness'],
       '@id': orgId,
       name: siteName,
       alternateName:
@@ -64,21 +65,18 @@ const jsonLd = {
       description,
       url: siteUrl,
       email: 'hello@thatmusictherapylot.uk',
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'ICO registration',
+        value: 'ZB610818',
+      },
       image: ogImage,
       inLanguage: 'en-GB',
       areaServed: [
-        {
-          '@type': 'Place',
-          name: 'Walthamstow, Waltham Forest, London, E17',
-        },
-        {
-          '@type': 'AdministrativeArea',
-          name: 'Greater London',
-        },
-        {
-          '@type': 'Country',
-          name: 'United Kingdom',
-        },
+        { '@type': 'Place', name: 'Walthamstow' },
+        { '@type': 'AdministrativeArea', name: 'Waltham Forest' },
+        { '@type': 'Place', name: 'East London' },
+        { '@type': 'Country', name: 'United Kingdom' },
       ],
       address: {
         '@type': 'PostalAddress',
@@ -117,10 +115,15 @@ const jsonLd = {
       '@type': 'Person',
       '@id': personId,
       name: 'Ben Richardson',
-      jobTitle: 'Music Therapist and SEND Consultant',
-      url: `${siteUrl}/about`,
+      jobTitle: 'HCPC Registered Music Therapist',
+      url: `${siteUrl}/about/`,
       worksFor: { '@id': orgId },
-      sameAs: ['https://therapywithben.uk/'],
+      sameAs: [
+        'https://www.bamt.org/therapist?id=12635',
+        'https://www.hcpc-uk.org/check-the-register/',
+        'https://www.bamt.org/DB/podcasts-2/ben-richardson',
+        'https://therapywithben.uk/',
+      ],
       knowsAbout: [
         'Process-Based Music Therapy',
         'Music therapy',

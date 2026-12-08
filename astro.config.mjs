@@ -6,22 +6,25 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://thatmusictherapylot.uk',
   base: '/',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   integrations: [sitemap()],
-  // Old Squarespace paths → new Astro routes (static build emits HTML redirect pages).
-  // For true HTTP 301s on GitHub Pages, also keep public/_redirects behind Cloudflare.
+  // Old Squarespace paths and retired routes. With trailingSlash: 'always',
+  // Astro treats /path and /path/ as one route, so only the slash form is declared here.
+  // public/_redirects lists both forms for Cloudflare HTTP 301s.
   redirects: {
-    '/home': '/',
-    '/therapyforyou': '/therapy',
-    '/professionalsandinstitutions': '/consulting',
-    '/contact': '/',
-    '/appointments': '/therapy',
-    '/packages': '/therapy',
-    '/online': '/therapy',
-    '/measurement': '/consulting',
-    '/futurefocussed': '/',
-    '/simt': '/',
-    '/new-page-3': '/',
-    '/process-based-music-therapy': '/theoretical-stance',
+    '/home/': '/',
+    '/therapyforyou/': '/therapy/',
+    '/professionalsandinstitutions/': '/consulting/',
+    '/contact/': '/',
+    '/appointments/': '/therapy/',
+    '/packages/': '/therapy/',
+    '/online/': '/online-work/',
+    '/measurement/': '/consulting/',
+    '/futurefocussed/': '/',
+    '/simt/': '/',
+    '/new-page-3/': '/',
+    '/process-based-music-therapy/': '/theoretical-stance/',
+    '/online-work/ebsa-music-therapy/': '/therapy/for-ebsa/',
+    '/online-work/carer-support/': '/therapy/for-parents-carers/',
   },
 });

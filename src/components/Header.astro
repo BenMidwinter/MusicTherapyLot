@@ -3,17 +3,23 @@ const pathname = Astro.url.pathname;
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/therapy', label: 'Therapy' },
-  { href: '/online-work', label: 'Online Work' },
-  { href: '/consulting', label: 'Schools & Consultation' },
-  { href: '/about', label: 'About' },
-  { href: '/theoretical-stance', label: 'Theoretical Stance' },
+  { href: '/therapy/', label: 'Therapy' },
+  { href: '/online-work/', label: 'Online Work' },
+  { href: '/supervision/', label: 'Supervision' },
+  { href: '/consulting/', label: 'Schools & Consultation' },
+  { href: '/about/', label: 'About' },
 ];
+
+const normalise = (value: string) => {
+  if (value === '/' || value === '') return '/';
+  return value.replace(/\/$/, '');
+};
 
 const isCurrent = (href: string) => {
   if (href === '/') return pathname === '/' || pathname === '';
-  const path = pathname.replace(/\/$/, '') || '/';
-  return path === href || path.startsWith(`${href}/`);
+  const path = normalise(pathname);
+  const target = normalise(href);
+  return path === target || path.startsWith(`${target}/`);
 };
 ---
 
@@ -36,17 +42,11 @@ const isCurrent = (href: string) => {
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       {
-        links.map((link) =>
-          link.external ? (
-            <a href={link.href} rel="noopener noreferrer" target="_blank">
-              {link.label}
-            </a>
-          ) : (
-            <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-              {link.label}
-            </a>
-          )
-        )
+        links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
       }
       <a class="nav-cta" href="/#contact">Contact</a>
     </nav>

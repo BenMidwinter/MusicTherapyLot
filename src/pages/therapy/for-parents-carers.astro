@@ -3,18 +3,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SessionFormats from '../../components/SessionFormats.astro';
+import TherapyClosingCTA from '../../components/TherapyClosingCTA.astro';
+import { canonicalHref, serviceJsonLd, siteOrigin } from '../../lib/schema';
 
 const email = 'hello@thatmusictherapylot.uk';
 const mailto = `mailto:${email}`;
 const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
 
-const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
-const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
+const siteUrl = siteOrigin(Astro.site);
+const canonical = canonicalHref(Astro.site, Astro.url.pathname);
 
-const title =
-  'Online Therapy & Support for Parents and Carers UK | That Music Therapy Lot';
+const title = 'Music Therapy for Parents & Carers | Support When Holding a Lot';
 const description =
-  'Dedicated online music therapy and ACT-informed psychotherapy for parents and carers supporting young people through challenging times. Flexible 50-minute sessions from home.';
+  'Restorative online and East London music therapy for parents and carers of neurodivergent or struggling young people. Flexible, low-demand support built around caring schedules.';
 
 const reasons = [
   {
@@ -48,14 +50,21 @@ const approaches = [
 
 const related = [
   {
-    href: '/online-work',
+    href: '/online-work/',
     label: 'Overview',
     title: 'Online work',
     text: 'Remote music therapy for children, young people, adults with chronic fatigue, and carers.',
     cta: 'Back to online work',
   },
   {
-    href: '/online-work/ebsa-music-therapy',
+    href: '/theoretical-stance/',
+    label: 'Clinical frame',
+    title: 'Process-Based Music Therapy',
+    text: 'How this restorative work sits inside a process-based approach.',
+    cta: 'Read the theoretical stance',
+  },
+  {
+    href: '/therapy/for-ebsa/',
     label: 'If school is the crisis',
     title: 'EBSA and online music therapy',
     text: 'Home-based, non-linguistic support for a young person who cannot currently get through the school gate.',
@@ -87,15 +96,13 @@ const faqs = [
 ];
 
 const serviceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${canonical}#service`,
-  name: 'Online Therapy for Parents and Carers',
-  serviceType: 'Online music therapy and ACT-informed psychotherapy for parents and carers',
-  description,
-  url: canonical,
-  provider: { '@id': `${siteUrl}/#ben` },
-  areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  ...serviceJsonLd({
+    siteUrl,
+    canonical,
+    name: 'Music Therapy for Parents and Carers',
+    serviceType: 'Music therapy for parents and carers',
+    description,
+  }),
   availableChannel: {
     '@type': 'ServiceChannel',
     serviceUrl: mailto,
@@ -105,7 +112,6 @@ const serviceLd = {
     '@type': 'PeopleAudience',
     audienceType: 'Parents, foster carers, and kinship carers in the United Kingdom',
   },
-  inLanguage: 'en-GB',
 };
 
 const faqLd = {
@@ -130,13 +136,13 @@ const breadcrumbLd = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Online Work',
-      item: `${siteUrl}/online-work/`,
+      name: 'Therapy',
+      item: `${siteUrl}/therapy/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
-      name: 'Support for Parents & Carers',
+      name: 'Parents and Carers',
       item: canonical,
     },
   ],
@@ -154,8 +160,8 @@ const breadcrumbLd = {
     <header class="page-hero">
       <Breadcrumbs
         items={[
-          { label: 'Online Work', href: '/online-work' },
-          { label: 'Support for Parents & Carers' },
+          { label: 'Therapy', href: '/therapy/' },
+          { label: 'Parents & Carers' },
         ]}
       />
       <p class="section__eyebrow reveal">Parents and carers</p>
@@ -164,7 +170,7 @@ const breadcrumbLd = {
       </h1>
       <p class="page-hero__lede reveal">
         When you are caring for a child or young person going through a difficult time, whether around
-        {' '}<a href="/online-work/ebsa-music-therapy">school avoidance</a>,
+        {' '}<a href="/therapy/for-ebsa/">school avoidance</a>,
         neurodivergence, mental health, or chronic illness, almost every ounce of energy goes into advocating, holding things together, and putting out fires. Very little is left for you.
       </p>
       <div class="prose page-hero__body reveal">
@@ -266,16 +272,18 @@ const breadcrumbLd = {
       </div>
     </section>
 
-    <section class="section section--tight" id="get-in-touch" aria-labelledby="cta-title">
-      <div class="consult-cta reveal">
-        <h2 id="cta-title">Carve out a space for yourself</h2>
+    <aside class="section section--tight">
+      <div class="aside-note reveal">
+        <h3>Looking for talking therapy only?</h3>
         <p>
-          If you’d like a regular or flexible space of your own, book a free 15-minute intro call, or email
-          {' '}<a href={mailto}>{email}</a>.
+          If you want standalone talking therapy or integrative psychotherapy, rather than music-led sessions, you can visit my sister practice at
+          {' '}<a href="https://therapywithben.uk/" target="_blank" rel="noopener noreferrer">Therapy With Ben</a>.
         </p>
-        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
       </div>
-    </section>
+    </aside>
+
+    <SessionFormats />
+    <TherapyClosingCTA />
   </main>
   <Footer />
 </BaseLayout>

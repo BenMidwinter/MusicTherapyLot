@@ -46,3 +46,5 @@ It is time to pivot from a defensive posture to an active, articulate one. Every
 If we want the healthcare sector to respect us as an essential, process-driven clinical intervention, we have to talk like it. We need to demystify our practice and clearly articulate the specific mechanisms that keep patients safe and get them moving forward.
 
 Let's channel our collective frustration into making our clinical value absolutely impossible to ignore.
+
+The same clarity is what I mean by [Process-Based Music Therapy](/therapy/). When the audience is a school or a trust rather than a ward, that case is the work of [SEMH consultation](/consulting/).

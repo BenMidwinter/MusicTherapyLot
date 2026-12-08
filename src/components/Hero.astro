@@ -1,25 +1,26 @@
 ---
+const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
 ---
 
-<section class="hero hero--photo" id="top" aria-labelledby="hero-brand">
+<section class="hero hero--photo" id="top" aria-labelledby="hero-title">
   <img
     class="hero__media"
     src="/images/web/PianoInRoom.jpg"
-    alt="A black grand piano in a bright therapy room with green walls and natural light in Walthamstow, London"
+    alt="Black grand piano in a bright room with green walls and natural light"
     width="2400"
     height="1350"
     fetchpriority="high"
   />
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__content">
-    <h1 class="hero__brand" id="hero-brand">That Music Therapy Lot</h1>
+    <p class="hero__kicker">Music therapy in Walthamstow, East London &amp; online across the UK</p>
+    <h1 class="hero__brand" id="hero-title">Therapy that doesn’t start by trying to fix you.</h1>
     <p class="hero__line">
-      For anyone looking for music therapy at home in and around Walthamstow, E17, or East London, and online across the UK.
-      Where words fail, music speaks.
+      Honest, music-led therapy for children, teenagers, and adults. In person across East London or online nationwide.
     </p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="/therapy">Therapy for you</a>
-      <a class="btn btn--ghost btn--on-photo" href="/consulting">Schools &amp; Consultation</a>
+      <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
+      <a class="btn btn--ghost btn--on-photo" href="#how-i-work">Read how I work ↓</a>
     </div>
   </div>
 </section>

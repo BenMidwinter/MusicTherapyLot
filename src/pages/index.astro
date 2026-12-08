@@ -2,58 +2,64 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Pathways from '../components/Pathways.astro';
-import Pillars from '../components/Pillars.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { canonicalHref, serviceJsonLd, siteOrigin } from '../lib/schema';
 
 const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
-const introMailto =
-  'mailto:hello@thatmusictherapylot.uk?subject=Free%2015-minute%20intro%20call';
+const introMailto = 'mailto:hello@thatmusictherapylot.uk?subject=Free%2015-minute%20intro%20call';
 
-const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
-const canonical = new URL('/', `${siteUrl}/`).href;
 const description =
-  'Warm, HCPC-registered music therapy at your home in and around Walthamstow, E17, or East London, and online across the UK. Creative, non-linguistic support for children, young people, parents, carers, and adults, with no musical experience needed.';
+  'Honest, music-led therapy for children, teenagers, and adults. In-home music therapy in Walthamstow, E17 & East London, or online across the UK.';
 
-const practiceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'MedicalBusiness',
-  '@id': `${siteUrl}/#practice`,
-  name: 'That Music Therapy Lot',
-  url: canonical,
-  description,
-  email: 'hello@thatmusictherapylot.uk',
-  image: new URL('/og-image.jpg', `${siteUrl}/`).href,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Walthamstow',
-    addressRegion: 'London',
-    postalCode: 'E17',
-    addressCountry: 'GB',
-  },
-  areaServed: [
-    { '@type': 'Place', name: 'Walthamstow, East London, E17' },
-    { '@type': 'Country', name: 'United Kingdom' },
-  ],
-  founder: { '@id': `${siteUrl}/#ben` },
-  employee: { '@id': `${siteUrl}/#ben` },
-  inLanguage: 'en-GB',
-};
+const siteUrl = siteOrigin(Astro.site);
+const canonical = canonicalHref(Astro.site, '/');
+
+const canWorkWith = [
+  'Adolescents and young people',
+  'Emotionally Based School Avoidance (EBSA) and school-related anxiety',
+  'Neurodivergent individuals (e.g., ADHD, Autism without severe learning disabilities)',
+  'Chronic pain and fatigue',
+  'Parents/Carers who need support',
+  'Family sessions',
+  'Gender dysphoria and gender identity exploration',
+  'Body dysmorphia and body image distress',
+  'Individual relationship issues and attachment concerns',
+  'Anxiety, Generalised Anxiety Disorder (GAD), and panic',
+  'Stress and workplace or academic burnout',
+  'Individuals with learning disabilities or differences',
+  'Pervasive low mood and depression, and historic suicidal ideation',
+  'Identity, self-concept, and life transitions',
+  'Clients seeking a hybrid of integrative psychotherapy and creative/musical processes',
+];
+
+const cannotWorkWith = [
+  'Couples or marriages',
+  'Acute psychiatric symptoms, active psychosis, or mania',
+  'Active, high-risk suicidal ideation or acute crisis situations',
+  'Progressive neurodegenerative conditions (e.g., Dementia, Alzheimer’s)',
+  'Active, unmanaged substance dependence or addiction',
+  'Severe, medically unstable eating disorders',
+  'Court-mandated therapy, forensic cases, or medico-legal evaluations',
+];
+
+const hours = [
+  ['Mondays', '09:00 – 19:00'],
+  ['Tuesdays', '17:00 – 20:00'],
+  ['Wednesdays', '17:00 – 20:00'],
+  ['Thursdays', '17:00 – 20:00'],
+  ['Fridays', '09:00 – 19:00'],
+  ['Saturdays & Sundays', 'On special request'],
+];
 
 const serviceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${canonical}#service`,
-  name: 'Music Therapy',
-  serviceType: 'Music therapy',
-  description,
-  url: canonical,
-  provider: { '@id': `${siteUrl}/#ben` },
-  areaServed: [
-    { '@type': 'Place', name: 'Walthamstow, East London, E17' },
-    { '@type': 'Country', name: 'United Kingdom' },
-  ],
+  ...serviceJsonLd({
+    siteUrl,
+    canonical,
+    name: 'Music Therapy',
+    serviceType: 'Music therapy',
+    description,
+  }),
   availableChannel: [
     {
       '@type': 'ServiceChannel',
@@ -68,55 +74,173 @@ const serviceLd = {
       availableLanguage: 'en-GB',
     },
   ],
-  inLanguage: 'en-GB',
 };
 ---
 
 <BaseLayout
-  title="Music Therapy in Walthamstow & Online UK | Ben Richardson | That Music Therapy Lot"
+  title="Music Therapy in Walthamstow & Online UK | That Music Therapy Lot"
   description={description}
-  keywords="music therapy Walthamstow, music therapy East London, online music therapy UK, HCPC music therapist, Ben Richardson, music therapy for children, music therapy for parents and carers"
-  extraJsonLd={[practiceLd, serviceLd]}
+  keywords="music therapy Walthamstow, music therapy East London, online music therapy UK, HCPC music therapist, Ben Richardson, music therapy for children, music therapy for teenagers"
+  extraJsonLd={[serviceLd]}
 >
   <Header />
   <main id="main" class="service-page">
     <Hero />
-    <section class="section section--tight" aria-labelledby="welcome-title">
-      <h2 class="section__title reveal" id="welcome-title">Warm, Creative Music Therapy in Walthamstow and Online</h2>
-      <div class="prose reveal">
-        <p>
-          Hi, I’m Ben Richardson. I’m an HCPC-registered Music Therapist offering down-to-earth, supportive sessions at your home in and around Walthamstow, E17, or East London, and online across the UK.
-        </p>
-        <p>
-          Whether you are looking for help for a child or young person who finds school or talking therapies overwhelming, supporting a family member through a tough season, or navigating fatigue and stress yourself, music therapy offers a flexible, human space where you don’t have to put everything into words.
-        </p>
-        <p>
-          You never need an instrument, musical training, or a formal diagnosis to work with me. Just bring yourself as you are.
-        </p>
+
+    <section class="section" id="how-i-work" aria-labelledby="who-am-i-title">
+      <div class="editorial editorial--copy-first">
+        <div class="editorial__copy prose reveal">
+          <h2 id="who-am-i-title">Who am I?</h2>
+          <p>
+            I’m Ben, a music therapist who believes that therapy shouldn’t feel like where you go to be fixed. I believe in honest, direct working without any guessing games, where music can do the heavy lifting when words might stall or feel insufficient. You might want to work with me if you feel therapy has only made you fight with yourself more, or if you’ve been left feeling that talking therapy felt like an interrogation.
+          </p>
+          <p>
+            Fundamentally, I believe that therapy should focus on making your feelings workable, rather than mistaking them as being good or bad. For example, an angry teenager doesn’t necessarily need less anger; they need a way to stop fighting it and learn to relate to it in a way that benefits them; moving towards what matters to them. Learning to live in this way needs therapy which is direct, honest, and understands that we have a “task” to do with our time together.
+          </p>
+        </div>
+        <figure class="editorial__media reveal">
+          <img
+            src="/images/web/BenRichardson.jpg"
+            alt="Ben Richardson, HCPC-registered music therapist in Walthamstow, East London"
+            width="1200"
+            height="1600"
+            loading="lazy"
+          />
+        </figure>
       </div>
-      <div class="hero__actions reveal">
-        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="who-i-work-with-title">
+      <div class="editorial editorial--media-first">
+        <div class="editorial__copy prose reveal">
+          <h2 id="who-i-work-with-title">Who do I work with?</h2>
+          <p>
+            I have extensive experience working with children, teenagers, and adults; particularly <a href="/therapy/for-neurodivergence/">neurodivergent people</a> (autism, ADHD, OCD), <a href="/therapy/for-anxiety/">anxiety</a>, <a href="/therapy/for-chronic-pain-fatigue/">chronic pain or fatigue</a>, or young people experiencing school distress or <a href="/therapy/for-ebsa/">Emotionally Based School Avoidance (EBSA)</a>. However, I can work with anybody, particularly if you feel <a href="/therapy/for-therapy-resistance/">burnt out on traditional support</a>.
+          </p>
+          <p>
+            I am very conscious that young people under 16 may want their therapy kept private, and this is often the only way that they will actually open up. This is something I believe is incredibly important, and if that is the case I will do my own assessment for Gillick competence: an assessment to see if I think the young person understands what therapy is, and can adequately consent to have it without parental involvement.
+          </p>
+          <p>
+            However, I believe that therapy works best outside of the shadows, and so practical themes and regular check-ins with parents, carers, or commissioners should be expected and encouraged. <em>(If you are specifically looking for purely talking therapy, you can also visit my psychotherapy practice at <a href="https://therapywithben.uk/" rel="noopener noreferrer" target="_blank">Therapy With Ben</a>.)</em>
+          </p>
+        </div>
+        <div class="editorial__aside reveal">
+          <p class="editorial__quote">Therapy works best outside of the shadows.</p>
+        </div>
       </div>
-      <p class="signpost reveal">
-        Prefer to write? Email <a href={introMailto}>hello@thatmusictherapylot.uk</a>
+    </section>
+
+    <section class="section" aria-labelledby="fit-title">
+      <h2 class="section__title reveal" id="fit-title">Who I do and don’t work with</h2>
+      <div class="fit-compare__grid">
+        <div class="fit-compare__col reveal">
+          <h3>Who I can work with</h3>
+          <ul>
+            {canWorkWith.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="fit-compare__col fit-compare__col--no reveal">
+          <h3>Who I cannot work with</h3>
+          <ul>
+            {cannotWorkWith.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="where-title">
+      <div class="editorial editorial--copy-first">
+        <div class="editorial__copy prose reveal">
+          <h2 id="where-title">Where do I work?</h2>
+          <p>
+            I offer music therapy in and around Walthamstow, E17, and East London within people’s homes. I also offer <a href="/online-work/">music therapy online across the UK</a>, drawing on extensive experience working remotely as a former therapy lead of the UK’s first DfE-accredited online SEN school.
+          </p>
+        </div>
+        <figure class="editorial__media reveal">
+          <img
+            src="/images/web/PianoInRoom.jpg"
+            alt="Upright piano in a quiet room used for online and East London music therapy sessions"
+            width="2400"
+            height="1350"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="need-title">
+      <div class="editorial editorial--media-first">
+        <figure class="editorial__media reveal">
+          <img
+            src="/images/web/GuitarHeadFadedDrums.jpg"
+            alt="Classical guitar and percussion instruments used in music therapy sessions, with no musical experience required"
+            width="2400"
+            height="1350"
+            loading="lazy"
+          />
+        </figure>
+        <div class="editorial__copy prose reveal">
+          <h2 id="need-title">What do I need for our sessions?</h2>
+          <p>
+            To engage in music therapy, in person or online, you do not need any musical skill, experience, or equipment. If we are in person, I will bring a selection of instruments. If we are online, you just need a quiet space, your computer, and some headphones. You can find out more about <a href="/therapy/">what music therapy might entail here</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="next-title">
+      <div class="next-card">
+        <div class="reveal">
+          <h3>Availability</h3>
+          <ul class="hours">
+            {hours.map(([day, time]) => (
+              <li>
+                <span>{day}</span>
+                <span>{time}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="reveal">
+          <h2 id="next-title">What happens next?</h2>
+          <p>
+            Book in a free 15-minute intro call to see if I’m the right fit for you. After that, we can decide if we want to commit to just one session before thinking about any others. I can be flexible on session length, though I encourage weekly sessions for the best experience.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book your free 15-minute intro call</a>
+          </div>
+          <p class="signpost">
+            Prefer not to talk on the phone first? Email <a href={introMailto}>hello@thatmusictherapylot.uk</a> and we can start there.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Registration">
+      <p class="credential-strip reveal">
+        HCPC Registered Clinician (Arts / Music Therapist) · BAMT Member · Enhanced DBS (Update Service verified) · ICO Registered
       </p>
     </section>
-    <Pathways />
-    <Pillars />
-    <section class="section section--tight" aria-labelledby="invite-title">
-      <div class="consult-cta reveal">
-        <h2 id="invite-title">Want to Talk Things Through First?</h2>
-        <p>
-          Choosing a therapist, especially for your child, is a big decision. If you’re unsure whether music therapy is the right fit, book a free 15-minute intro call or drop me an email with whatever questions are on your mind.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
-        </div>
-        <p class="signpost">
-          Email <a href={introMailto}>hello@thatmusictherapylot.uk</a>
-        </p>
+
+    <section class="section section--tight" aria-label="For therapists and schools">
+      <div class="route-grid">
+        <article class="route-card reveal">
+          <h3>For music and creative arts therapists</h3>
+          <p>
+            Are you a music or creative arts therapist? Looking for process-informed clinical supervision grounded in ACT, RFT, and creative practice?
+          </p>
+          <a href="/supervision/">Explore Clinical Supervision →</a>
+        </article>
+        <article class="route-card reveal">
+          <h3>For schools and trusts</h3>
+          <p>
+            Commissioning for a school or Trust? Looking for EBSA pathways, staff consultation, or tiered SEMH support in Waltham Forest &amp; East London?
+          </p>
+          <a href="/consulting/">Explore Schools &amp; Consultation →</a>
+        </article>
       </div>
     </section>
+
     <Contact />
   </main>
   <Footer />

@@ -28,3 +28,5 @@ Perhaps the most famous concept from their work is the profound interpersonal me
 ### Bridging the Gap
 
 Nordoff and Robbins did not need the terminology of RFT to change lives, as their phenomenological descriptions were already incredibly accurate to the human experience. However, as the profession looks to the future, moving from metaphor to mechanism validates the art of their historical practice while rendering its behavioural foundations visible, measurable, and communicable. CBS does not strip the magic from their work. Instead, it reveals the intricate science beneath the art, showing us that whether we are manipulating a musical motif or a linguistic rule, we are pulling the same relational levers.
+
+If you want to work this through in practice, I offer [clinical supervision](/supervision/) for music and creative arts therapists, grounded in the same [process-based approach](/therapy/).

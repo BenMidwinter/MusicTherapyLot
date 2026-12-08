@@ -2,18 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { canonicalHref, serviceJsonLd, siteOrigin } from '../../lib/schema';
 
 const email = 'hello@thatmusictherapylot.uk';
 const mailto = `mailto:${email}`;
 const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
 
-const siteUrl = (Astro.site?.href ?? 'https://thatmusictherapylot.uk').replace(/\/$/, '');
-const canonical = new URL(Astro.url.pathname, `${siteUrl}/`).href;
+const siteUrl = siteOrigin(Astro.site);
+const canonical = canonicalHref(Astro.site, Astro.url.pathname);
 
-const title =
-  'Online Music Therapy UK | Remote Sessions for Children, Young People & Adults | That Music Therapy Lot';
+const title = 'Online Music Therapy UK | Remote Sessions Nationwide';
 const description =
-  'Personable, HCPC-registered online music therapy from former National Online School Therapy Lead Ben Richardson. Accessible sessions for children, young people, adults with chronic fatigue, and carers: no instruments or musical experience needed.';
+  'UK-wide online music therapy for children, teenagers, and adults. Camera-optional, low-demand sessions using music, songwriting, and imagery from home.';
 
 const insights = [
   {
@@ -36,19 +36,21 @@ const insights = [
 const audiences = [
   {
     title: 'Children and young people',
-    text: 'Especially young people who feel overwhelmed by unfamiliar clinical spaces, sensory demands, or face-to-face questioning.',
-    href: '/online-work/ebsa-music-therapy',
-    cta: 'Read more on EBSA and online music therapy',
+    text: 'Especially young people who feel overwhelmed by unfamiliar clinical spaces, sensory demands, or face-to-face questioning, including school avoidance.',
+    href: '/therapy/for-ebsa/',
+    cta: 'Read more on EBSA and music therapy',
   },
   {
     title: 'Adults living with chronic fatigue and energy-limiting conditions',
     text: 'When getting dressed and travelling to an appointment costs half your week’s energy envelope, therapy should not drain you before you even begin. I work regularly with clients managing chronic fatigue, pacing sessions gently and pairing creative work with Acceptance and Commitment Therapy (ACT) principles, so you can live meaningfully alongside fluctuating energy.',
+    href: '/therapy/for-chronic-pain-fatigue/',
+    cta: 'Read about music therapy for chronic pain and fatigue',
   },
   {
     title: 'Parents and carers',
     text: 'Supporting a young person through a tough period takes an enormous toll, and carers rarely have three spare hours for a round-trip appointment. Online sessions fit into a snatched hour between responsibilities.',
-    href: '/online-work/carer-support',
-    cta: 'Explore online support for parents and carers',
+    href: '/therapy/for-parents-carers/',
+    cta: 'Explore support for parents and carers',
   },
   {
     title: 'Anyone seeking accessible, low-pressure support',
@@ -108,14 +110,14 @@ const practicalities = [
 
 const related = [
   {
-    href: '/online-work/ebsa-music-therapy',
+    href: '/therapy/for-ebsa/',
     label: 'For young people',
     title: 'EBSA and online music therapy',
     text: 'Non-linguistic, home-based support when school avoidance has made the usual routes feel impossible.',
     cta: 'Explore EBSA support',
   },
   {
-    href: '/online-work/carer-support',
+    href: '/therapy/for-parents-carers/',
     label: 'For parents and carers',
     title: 'Support for parents and carers',
     text: 'A restorative hour of your own, shaped around a caring schedule rather than added on top of it.',
@@ -152,15 +154,13 @@ const faqs = [
 ];
 
 const serviceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${canonical}#service`,
-  name: 'Online Music Therapy',
-  serviceType: 'Online music therapy',
-  description,
-  url: canonical,
-  provider: { '@id': `${siteUrl}/#ben` },
-  areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  ...serviceJsonLd({
+    siteUrl,
+    canonical,
+    name: 'Online Music Therapy',
+    serviceType: 'Online music therapy',
+    description,
+  }),
   availableChannel: {
     '@type': 'ServiceChannel',
     serviceUrl: mailto,
@@ -168,10 +168,8 @@ const serviceLd = {
   },
   audience: {
     '@type': 'PeopleAudience',
-    audienceType:
-      'Children, young people, adults with chronic fatigue, parents and carers',
+    audienceType: 'Children, teenagers, and adults, including people living with chronic fatigue, parents, and carers',
   },
-  inLanguage: 'en-GB',
 };
 
 const faqLd = {
@@ -213,7 +211,7 @@ const faqLd = {
       </div>
       <p class="note-callout reveal">
         If you are a qualified therapist or trainee looking for
-        {' '}<a href="/supervision">online clinical supervision</a>, most of my supervision work takes place online.
+        {' '}<a href="/supervision/">online clinical supervision</a>, most of my supervision work takes place online.
         {' '}<a href="#get-in-touch">Get in touch below</a> to check availability.
       </p>
       <div class="hero__actions reveal">
@@ -223,7 +221,7 @@ const faqLd = {
         Or email <a href={mailto}>{email}</a>
       </p>
       <p class="signpost reveal">
-        <a href="/online-work/ebsa-music-therapy">Looking for school-avoidance support? Explore EBSA &amp; Online Music Therapy →</a>
+        <a href="/therapy/for-ebsa/">Looking for school-avoidance support? Explore EBSA and music therapy →</a>
       </p>
     </header>
 
@@ -276,6 +274,9 @@ const faqLd = {
           ))
         }
       </div>
+      <p class="section__lede reveal">
+        You can also read about <a href="/therapy/for-neurodivergence/">music therapy for neurodivergence</a>, <a href="/therapy/for-anxiety/">anxiety and overwhelm</a>, and <a href="/therapy/for-chronic-pain-fatigue/">chronic pain or fatigue</a>.
+      </p>
     </section>
 
     <section class="section" aria-labelledby="sessions-title">

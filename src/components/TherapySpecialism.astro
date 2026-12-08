@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import SessionFormats from './SessionFormats.astro';
+import TherapyClosingCTA from './TherapyClosingCTA.astro';
+import { canonicalHref, serviceJsonLd, siteOrigin } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  serviceName: string;
+  serviceType: string;
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  imageSrc: string;
+  imageAlt: string;
+  crumb: string;
+}
+
+const {
+  title,
+  description,
+  keywords,
+  serviceName,
+  serviceType,
+  eyebrow,
+  h1,
+  intro,
+  imageSrc,
+  imageAlt,
+  crumb,
+} = Astro.props;
+
+const introCall = 'https://scheduler.zoom.us/ben-richardson-7fnuh6/initialconsult';
+const email = 'hello@thatmusictherapylot.uk';
+const mailto = `mailto:${email}`;
+const siteUrl = siteOrigin(Astro.site);
+const canonical = canonicalHref(Astro.site, Astro.url.pathname);
+const serviceLd = serviceJsonLd({
+  siteUrl,
+  canonical,
+  name: serviceName,
+  serviceType,
+  description,
+});
+---
+
+<BaseLayout title={title} description={description} keywords={keywords} extraJsonLd={[serviceLd]}>
+  <Header />
+  <main id="main" class="service-page">
+    <header class="page-hero">
+      <Breadcrumbs
+        items={[
+          { label: 'Therapy', href: '/therapy/' },
+          { label: crumb },
+        ]}
+      />
+      <p class="section__eyebrow reveal">{eyebrow}</p>
+      <h1 class="page-hero__title reveal">{h1}</h1>
+      <p class="page-hero__lede reveal">{intro}</p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href={introCall} target="_blank" rel="noopener noreferrer">Book a free 15-minute intro call</a>
+      </div>
+      <p class="signpost reveal">
+        Or email <a href={mailto}>{email}</a>
+      </p>
+    </header>
+
+    <section class="section section--tight">
+      <div class="editorial editorial--media-first">
+        <figure class="editorial__media reveal">
+          <img src={imageSrc} alt={imageAlt} width="1600" height="1200" loading="lazy" />
+        </figure>
+        <div class="editorial__copy prose reveal">
+          <slot name="beside" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="prose reveal">
+        <slot />
+      </div>
+    </section>
+
+    <SessionFormats />
+    <TherapyClosingCTA />
+  </main>
+  <Footer />
+</BaseLayout>
