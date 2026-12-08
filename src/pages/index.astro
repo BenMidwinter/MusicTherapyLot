@@ -88,31 +88,30 @@ const serviceLd = {
     <Hero />
 
     <section class="section" id="how-i-work" aria-labelledby="who-am-i-title">
-      <div class="editorial editorial--copy-first">
+      <div class="editorial editorial--copy-first editorial--portrait">
         <div class="editorial__copy prose reveal">
           <h2 id="who-am-i-title">Who am I?</h2>
           <p>
-            I’m Ben, a music therapist who believes that therapy shouldn’t feel like where you go to be fixed. I believe in honest, direct working without any guessing games, where music can do the heavy lifting when words might stall or feel insufficient. You might want to work with me if you feel therapy has only made you fight with yourself more, or if you’ve been left feeling that talking therapy felt like an interrogation.
+            I’m Ben, a music therapist who believes that therapy shouldn’t feel like where you go to be fixed, because therapy doesn’t mean you’re broken. I believe in honest, direct working without any guessing games, where music can do the heavy lifting when words might stall or feel insufficient. You might want to work with me if you feel therapy has only made you fight with yourself more, or if you’ve been left feeling that talking therapy felt like an interrogation.
           </p>
           <p>
             Fundamentally, I believe that therapy should focus on making your feelings workable, rather than mistaking them as being good or bad. For example, an angry teenager doesn’t necessarily need less anger; they need a way to stop fighting it and learn to relate to it in a way that benefits them; moving towards what matters to them. Learning to live in this way needs therapy which is direct, honest, and understands that we have a “task” to do with our time together.
           </p>
         </div>
-        <figure class="editorial__media reveal">
+        <figure class="editorial__media portrait-shot reveal">
           <img
-            src="/images/web/BenRichardson.jpg"
+            src="/images/web/ben-outdoor.jpg"
             alt="Ben Richardson, HCPC-registered music therapist in Walthamstow, East London"
-            width="1200"
-            height="1600"
+            width="200"
+            height="200"
             loading="lazy"
           />
         </figure>
       </div>
     </section>
 
-    <section class="section section--tight" aria-labelledby="who-i-work-with-title">
-      <div class="editorial editorial--media-first">
-        <div class="editorial__copy prose reveal">
+    <section class="section section--follow" aria-labelledby="who-i-work-with-title">
+      <div class="prose reveal">
           <h2 id="who-i-work-with-title">Who do I work with?</h2>
           <p>
             I have extensive experience working with children, teenagers, and adults; particularly <a href="/therapy/for-neurodivergence/">neurodivergent people</a> (autism, ADHD, OCD), <a href="/therapy/for-anxiety/">anxiety</a>, <a href="/therapy/for-chronic-pain-fatigue/">chronic pain or fatigue</a>, or young people experiencing school distress or <a href="/therapy/for-ebsa/">Emotionally Based School Avoidance (EBSA)</a>. However, I can work with anybody, particularly if you feel <a href="/therapy/for-therapy-resistance/">burnt out on traditional support</a>.
@@ -123,27 +122,25 @@ const serviceLd = {
           <p>
             However, I believe that therapy works best outside of the shadows, and so practical themes and regular check-ins with parents, carers, or commissioners should be expected and encouraged. <em>(If you are specifically looking for purely talking therapy, you can also visit my psychotherapy practice at <a href="https://therapywithben.uk/" rel="noopener noreferrer" target="_blank">Therapy With Ben</a>.)</em>
           </p>
-        </div>
-        <div class="editorial__aside reveal">
-          <p class="editorial__quote">Therapy works best outside of the shadows.</p>
-        </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="fit-title">
       <h2 class="section__title reveal" id="fit-title">Who I do and don’t work with</h2>
-      <div class="fit-compare__grid">
-        <div class="fit-compare__col reveal">
-          <h3>Who I can work with</h3>
-          <ul>
-            {canWorkWith.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-        <div class="fit-compare__col fit-compare__col--no reveal">
-          <h3>Who I cannot work with</h3>
-          <ul>
-            {cannotWorkWith.map((item) => <li>{item}</li>)}
-          </ul>
+      <div class="scope-box reveal" tabindex="0" aria-label="Who I can and cannot work with">
+        <div class="scope-box__columns">
+          <div>
+            <h3>Who I can work with</h3>
+            <ul>
+              {canWorkWith.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Who I cannot work with</h3>
+            <ul>
+              {cannotWorkWith.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

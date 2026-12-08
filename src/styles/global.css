@@ -248,6 +248,10 @@ a:hover {
   padding-block: var(--space-lg);
 }
 
+.section--follow {
+  padding-top: 0;
+}
+
 .section__eyebrow {
   margin: 0 0 var(--space-sm);
   font-size: 0.82rem;
@@ -1885,12 +1889,6 @@ a:hover {
   color: rgba(245, 255, 249, 0.92);
 }
 
-.hero--photo .hero__brand {
-  max-width: 16ch;
-  font-size: clamp(2.35rem, 5.4vw, 4rem);
-  line-height: 1.08;
-}
-
 .hero--photo .hero__line {
   max-width: 38rem;
 }
@@ -1911,6 +1909,21 @@ a:hover {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: calc(var(--radius) + 0.15rem);
+}
+
+.editorial__media.portrait-shot {
+  width: 9rem;
+  max-width: 9rem;
+  margin: 0;
+}
+
+.editorial__media.portrait-shot img {
+  width: 9rem;
+  height: 9rem;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .editorial__quote {
@@ -1946,6 +1959,59 @@ a:hover {
   .editorial--media-first .editorial__copy {
     order: 2;
   }
+
+  .editorial.editorial--portrait {
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    align-items: start;
+  }
+}
+
+.scope-box {
+  max-height: 14rem;
+  padding: 1.1rem 1.2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: calc(var(--radius) + 0.15rem);
+  border: 1px solid rgba(110, 80, 132, 0.22);
+  background: rgba(247, 241, 252, 0.72);
+  scrollbar-color: rgba(110, 80, 132, 0.45) transparent;
+}
+
+.scope-box:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.scope-box__columns {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .scope-box__columns {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+.scope-box h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.scope-box ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+}
+
+.scope-box li + li {
+  margin-top: 0.4rem;
 }
 
 .fit-compare__grid,
